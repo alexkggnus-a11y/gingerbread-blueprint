@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -177,33 +177,39 @@ tbody tr:hover,tbody tr.on{background:#2a3560}
 #tour .tb.left .ar{left:auto;right:-21px;top:22px;transform:none;border-left-color:#fffaf2}
 @media(max-width:900px){#view{height:auto;overflow:visible}main{grid-template-columns:minmax(0,1fr)}#stage{height:62vh;min-height:340px}aside{overflow:visible;padding-right:0}#hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
+.fullsw{margin:4px 0 10px}
+.rsk{display:block;width:100%;max-width:300px;margin:0 auto 8px}
+.optl{display:block;color:var(--mute);font-weight:500}
 </style>
+<style>.boot #menu{visibility:hidden}</style>
+<script>/* the menu below is plain English text for search robots; people see it only after it is in their language */
+document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),3000);</script>
 </head>
 <body>
 <section id="menu" class="wrap">
   <header class="mh">
-    <div><div class="brand">Gingerbread Blueprint</div><h1 data-i="title">Пряничные домики в 3D</h1><p data-i="lead"></p></div>
-    <div class="lang" id="langbox"><span id="langlab" data-i="lang">Язык</span>
+    <div><div class="brand">Gingerbread Blueprint</div><h1 data-i="title">Gingerbread houses in 3D</h1><p data-i="lead">What shall we bake? Make the house you want.</p></div>
+    <div class="lang" id="langbox"><span id="langlab" data-i="lang">Language</span>
       <button id="langbtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="langlab langbtn"><span id="langcur"></span><span aria-hidden="true">▾</span></button>
       <div id="langpop" hidden><input id="langq" type="search" autocomplete="off" spellcheck="false" aria-controls="langlist"><ul id="langlist" role="listbox" aria-labelledby="langlab"></ul></div>
       <select id="lang" hidden tabindex="-1" aria-hidden="true"></select></div>
   </header>
-  <section class="box how"><h2 data-i="how"></h2>
-    <ol><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li></ol>
-    <button class="tourbtn" id="tourbtn" type="button"><span aria-hidden="true">🎓</span><span data-i="tour"></span></button>
+  <section class="box how"><h2 data-i="how">How it works</h2>
+    <ol><li data-i="how1">Pick a model below.</li><li data-i="how2">Use the mouse to look around your house.</li><li data-i="how3">Point at a piece to see its size. Click a wall to edit it.</li></ol>
+    <button class="tourbtn" id="tourbtn" type="button"><span aria-hidden="true">🎓</span><span data-i="tour">Take the tour</span></button>
   </section>
   <section class="box" id="soundbox" style="max-width:560px">
-    <h2 data-i="sound"></h2>
-    <label class="vol"><span data-i="vMaster"></span><input type="range" id="v-m" min="0" max="100" step="5"></label>
-    <label class="vol"><span data-i="vMusic"></span><input type="range" id="v-mu" min="0" max="100" step="5"></label>
-    <label class="vol"><span data-i="vSfx"></span><input type="range" id="v-s" min="0" max="100" step="5"></label>
+    <h2 data-i="sound">Sound</h2>
+    <label class="vol"><span data-i="vMaster">Overall volume</span><input type="range" id="v-m" min="0" max="100" step="5"></label>
+    <label class="vol"><span data-i="vMusic">Music</span><input type="range" id="v-mu" min="0" max="100" step="5"></label>
+    <label class="vol"><span data-i="vSfx">Click and surprise sounds</span><input type="range" id="v-s" min="0" max="100" step="5"></label>
   </section>
-  <h2 data-i="gHouse"></h2>
-  <div class="grid" id="g-house"></div>
-  <h2 data-i="gSpecial"></h2>
-  <div class="grid" id="g-special"></div>
-  <h2 data-i="gOther"></h2>
-  <div class="grid" id="g-other"></div>
+  <h2 data-i="gHouse">Classic houses</h2>
+  <div class="grid" id="g-house"><a class="card" href="#mini"><b>Mini mug-topper</b><span>A tiny house that sits on the rim of a mug.</span><small>8 × 9 × 10 cm</small></a><a class="card" href="#classic"><b>Classic</b><span>The most familiar size and the easiest to put together.</span><small>18 × 22 × 21 cm</small></a><a class="card" href="#square"><b>Square</b><span>All walls are the same length, so it's very sturdy.</span><small>16 × 16 × 20 cm</small></a><a class="card" href="#tall"><b>Tall</b><span>Narrow and tall, with a chimney.</span><small>14 × 16 × 28 cm</small></a><a class="card" href="#wide"><b>Wide and low</b><span>Low walls, a big roof and a chimney.</span><small>26 × 20 × 19 cm</small></a><a class="card" href="#long"><b>Long</b><span>Long, with a steep roof and long walls.</span><small>15 × 30 × 19 cm</small></a></div>
+  <h2 data-i="gSpecial">Special shapes</h2>
+  <div class="grid" id="g-special"><a class="card" href="#aframe"><b>Triangle</b><span>The roof goes all the way to the ground: only 4 pieces.</span><small>20 × 22 × 19 cm</small></a><a class="card" href="#chapel"><b>Chapel with a tower</b><span>A house with a little tower and spire at the back.</span><small>16 × 20 × 21 cm</small></a></div>
+  <h2 data-i="gOther">Not just houses</h2>
+  <div class="grid" id="g-other"><a class="card" href="#tree"><b>Christmas tree</b><span>A flat tree with a stand at the back. You can change its size.</span><small>16 × 24 cm</small></a><a class="card" href="#sled"><b>Sled</b><span>Two runners, a seat and a backrest.</span><small>20 × 10 × 8.8 cm</small></a><a class="card" href="#well"><b>Well</b><span>Four walls, two posts and a roof.</span><small>12 × 12 × 17 cm</small></a><a class="card" href="#man"><b>Gingerbread man</b><span>Stands on a support.</span><small>15 × 16 cm</small></a></div>
 </section>
 
 <section id="view" class="wrap" hidden>
@@ -284,7 +290,8 @@ function staticTexts(){
   document.querySelectorAll('[data-l]').forEach(el=>el.textContent=LONG(el.dataset.l));
   $('lang').value=LANG;$('langcur').textContent=(LANGS[LANG]||[''])[0];$('langq').placeholder=T('langFind');
 }
-staticTexts();
+const booted=()=>document.documentElement.classList.remove('boot');
+if(window.GB_L)staticTexts();
 
 const MODELS=[
  {id:'mini',g:'house',W:8,D:9,H:6,R:4,o:.8,t:.5},
@@ -312,19 +319,19 @@ const deg=r=>Math.round(r*180/Math.PI);
 /* cut sizes are kept to whole or half centimetres: easy to measure with a ruler */
 const r5=v=>Math.max(.5,Math.round(v*2)/2),up5=v=>Math.ceil(v*2-1e-6)/2,dn5=v=>Math.floor(v*2+1e-6)/2;
 const DEF={front:{door:'rect',ds:'m',win:0,ws:'square',gw:false},back:{door:'none',ds:'m',win:0,ws:'square',gw:false},side:{win:1,ws:'square'},roof:{win:0,ws:'square'}};
-let state={view:null,deco:false,mug:false,vol:{m:70,mu:55,s:70},walls:JSON.parse(JSON.stringify(DEF)),sizes:{}};
+let state={view:null,full:false,deco:false,mug:false,vol:{m:70,mu:55,s:70},walls:JSON.parse(JSON.stringify(DEF)),sizes:{}};
 try{const s=JSON.parse(localStorage.getItem('gb-v5')||'null');if(s)state=Object.assign(state,s);}catch(e){}
 state.mug=false;state.vol=Object.assign({m:70,s:70},state.vol||{},{mu:55});/* the mug and the music level start fresh each visit */
 state.walls=Object.assign(JSON.parse(JSON.stringify(DEF)),state.walls);
-if(!localStorage.getItem('gb-door-rect')){Object.values(state.walls).forEach(w=>{if(w&&w.door==='arch')w.door='rect';});localStorage.setItem('gb-door-rect','1');}
+try{if(!localStorage.getItem('gb-door-rect')){Object.values(state.walls).forEach(w=>{if(w&&w.door==='arch')w.door='rect';});localStorage.setItem('gb-door-rect','1');}}catch(e){}
 let found=[];try{found=JSON.parse(localStorage.getItem('gb-eggs')||'[]');}catch(e){}
-const save=()=>{try{localStorage.setItem('gb-v5',JSON.stringify({deco:state.deco,vol:{m:state.vol.m,s:state.vol.s},walls:state.walls,sizes:state.sizes}));localStorage.setItem('gb-lang',LANG);localStorage.setItem('gb-eggs',JSON.stringify(found));}catch(e){}};
+const save=()=>{try{localStorage.setItem('gb-v5',JSON.stringify({deco:state.deco,full:!!state.full,vol:{m:state.vol.m,s:state.vol.s},walls:state.walls,sizes:state.sizes}));localStorage.setItem('gb-lang',LANG);localStorage.setItem('gb-eggs',JSON.stringify(found));}catch(e){}};
 const snap=()=>window.claude?.hot?.snapshot?.(()=>Object.assign({lang:LANG},state));
 
 if(!window.THREE||!THREE.OrbitControls||!window.GB_L){
   const msg=window.GB_L?T('loadFail'):'Не удалось загрузить программу. Обновите страницу. / Could not load. Please reload.';
-  $('load').textContent=msg;['g-house','g-special','g-other'].forEach(g=>$(g).textContent=msg);
-}else{
+  $('load').textContent=msg;document.querySelector('[data-i=lead]').textContent=msg;booted();/* the list of houses stays readable */
+}else app:{
 /* ---------- geometry of pieces ---------- */
 function poly(pts,C=THREE.Shape){const s=new C();s.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))s.lineTo(p[0],p[1]);s.lineTo(pts[0][0],pts[0][1]);return s;}
 const rect=(w,h,cx=0)=>poly([[cx-w/2,0],[cx+w/2,0],[cx+w/2,h],[cx-w/2,h]]);
@@ -333,7 +340,7 @@ const circ=(x,y,r)=>{const p=new THREE.Path();p.absarc(x,y,r,0,Math.PI*2,false);
 const pts=s=>s.getPoints(10);
 const areaOf=s=>Math.abs(THREE.ShapeUtils.area(pts(s)))-s.holes.reduce((a,h)=>a+Math.abs(THREE.ShapeUtils.area(h.getPoints(10))),0);
 function bbox(s){const p=pts(s),xs=p.map(q=>q.x),ys=p.map(q=>q.y);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};}
-function part(id,name,count,shape,dims,extra){const b=bbox(shape);return Object.assign({id,name,count,shape,dims:dims.map(([k,v])=>[T(k),v]),size:`${f(b.x1-b.x0)} × ${f(b.y1-b.y0)}`,area:areaOf(shape)},extra);}
+function part(id,name,count,shape,dims,extra){const b=bbox(shape);return Object.assign({id,name,count,shape,dims:dims.map(([k,v])=>[T(k),v,k]),size:`${f(b.x1-b.x0)} × ${f(b.y1-b.y0)}`,area:areaOf(shape)},extra);}
 
 function doorPath(s,style,dw,dh){const r=dw/2;s.lineTo(-r,0);
   if(style==='rect'){s.lineTo(-r,dh);s.lineTo(r,dh);}
@@ -390,6 +397,7 @@ function gableShape(m,p){
 }
 const winTxt=p=>p.n?[['windows',`${p.n} × ${T(WINS[p.wst]).toLowerCase()} ${f(p.ws)} × ${f(p.wh)}`]]:[];
 
+const presetVal=(b,q,f)=>b[q]<=0?b[q]:Math.round(b[q]*f*2)/2;
 /* the base a model returns to: its own sizes, scaled by the chosen preset */
 function baseOf(id){const b=MODELS.find(x=>x.id===id),s=state.sizes[id]||{},k=s.f||1,m=Object.assign({},b);
   if(b.type==='house')['W','D','H','R'].forEach(q=>{if(b[q]>0)m[q]=presetVal(b,q,k);});return m;}
@@ -397,52 +405,62 @@ function eff(b){const s=state.sizes[b.id]||{},m=baseOf(b.id);
   Object.keys(s).forEach(k=>{if(k!=='f'&&k!=='ch')m[k]=s[k];});if('ch' in s)m.ch=s.ch;
   if(m.type==='house'&&b.W)m.o=r5(Math.min(4,Math.max(.5,b.o*m.W/b.W)));
   if(m.type==='house'){if(b.H<=0)m.H=0;if(m.ch){const k=(state.sizes[b.id]||{}).f||1,tn=m.R/(m.W/2),c=Math.min(m.W*.3,Math.max(2*m.t+1.2,b.W*.15)*k),up=Math.min(4,Math.max(1.2,b.R*.35))*k;/* sized by the house size you picked, not by single typed walls */m.chim={c:r5(c),h:up5(r5(c)*tn+up)};}if(m.tower)m.tw={s:r5(Math.max(3,m.W*.42)),h:r5((m.H+m.R)*1.25),r:m.R};
+    m.ob=m.tw?0:m.o;/* at the back the chapel roof ends level with the wall, so the tower stands right against it */
     m.L=up5(Math.hypot(m.W/2,m.R)+(m.H>0?m.o:0));/* roof panel: rounded up to the next half cm */}
   return m;}
 
+/* window measurements for the detailed view: its size, how high it sits, how far from the edge and from the next one */
+function winMarks(p,xs,x0){if(!p.n)return[];const x=xs[0]<xs[xs.length-1]?xs:[...xs].reverse(),rd=p.wst==='round',w=rd?p.ws*1.1:p.ws,h=rd?w:p.wh,y=p.wy,a=x[0]-w/2,out=[[[a,y+h/2],[a+w,y+h/2],[0,.5],f(w)],[[a,0],[a,y-h/2],[0,0],f(y-h/2)]];
+  if(!rd)out.push([[a+w,y-h/2],[a+w,y+h/2],[.4,0],f(h)]);
+  if(x0!==undefined&&a-x0>.05)out.push([[x0,y],[a,y],[0,0],f(a-x0)]);
+  if(x.length>1)out.push([[a+w,y-h/2],[x[1]-w/2,y-h/2],[0,-.5],f(x[1]-x[0]-w)]);return out;}
+const EXTRA={slope:1,angle:1,slant:1,slantCut:1};/* rows that show only with "all sizes" on */
 function makeParts(m){
   const P=[],W2=state.walls;let plans=null;
   if(m.type==='house'){
     const {W,D,H,R,t}=m,a=Math.atan2(R,W/2),L=m.L;
-    plans={front:wallPlan(m,W2.front,true),back:wallPlan(m,Object.assign({},W2.back,{door:'none'}),true),side:wallPlan(m,W2.side,false),roof:roofPlan(m,W2.roof||DEF.roof)};
+    plans={front:wallPlan(m,W2.front,true),back:wallPlan(m,Object.assign({},W2.back,{door:'none'},m.tw?{win:0,gw:false}:{}),true),side:wallPlan(m,W2.side,false),roof:roofPlan(m,W2.roof||DEF.roof)};
     const base=H>0?[['width',W],['wallH',H],['ridgeH',H+R],['slope',deg(a)+'°']]:[['base',W],['height',R],['angle',deg(a)+'°']];
     ['front','back'].forEach(k=>{const p=plans[k];
-      P.push(part(k,T(k),1,gableShape(m,p),[...base,...(p.door?[['door',`${T(DOORS[p.dst]).toLowerCase()} ${f(p.door.dw)} × ${f(p.door.dh)}`],['doorSide',(W-p.door.dw)/2]]:[]),...winTxt(p),...(p.gw?[['gableWin',`⌀ ${f(p.gr*2)} ${UNIT}`]]:[]),['slant',r5(Math.hypot(W/2,R))]],{hw:H,edit:true,slant:{a:[W/2,Math.max(H,0)],b:[0,H+R],ang:deg(a),at:'a'},door:p.door}));});
+      P.push(part(k,T(k),1,gableShape(m,p),[...base,...(p.door?[['door',`${T(DOORS[p.dst]).toLowerCase()} ${f(p.door.dw)} × ${f(p.door.dh)}`],['doorSide',(W-p.door.dw)/2]]:[]),...winTxt(p),...(p.gw?[['gableWin',`⌀ ${f(p.gr*2)} ${UNIT}`]]:[]),['slant',Math.hypot(W/2,R)]],{hw:H,edit:true,sym:true,outline:H>0?[[W/2,H],[0,H+R],[-W/2,H]]:[[W/2,0],[0,R],[-W/2,0]],more:[...winMarks(p,p.xs,H>0?-W/2:undefined),...(p.gw?[[[-p.gr,p.gy],[p.gr,p.gy],[0,0],'⌀ '+f(p.gr*2)],[[0,H+R],[0,p.gy+p.gr],[0,0],f(H+R-p.gy-p.gr)]]:[])],door:p.door}));});
     if(H>0){const p=plans.side,s=rect(p.Ls,H);p.xs.forEach(x=>s.holes.push(...winHoles(p.wst,x,p.wy,p.ws,p.wh)));
-      P.push(part('side',T('side'),2,s,[['length',p.Ls],['height',H],...winTxt(p)],{edit:true}));}
-    {const p=plans.roof,s=rect(D+2*m.o,L);p.xs.forEach(x=>s.holes.push(...winHoles(p.wst,x,p.wy,p.ws,p.wh)));
-    P.push(part('roof',T('roof'),2,s,[['alongHouse',D+2*m.o],['toEdge',L],...(H>0?[['overhang',m.o]]:[]),...winTxt(p)],{edit:true}));}
+      P.push(part('side',T('side'),2,s,[['length',p.Ls],['height',H],...winTxt(p)],{edit:true,more:winMarks(p,p.xs,-p.Ls/2)}));}
+    {const p=plans.roof,Lt=D+m.o+m.ob,sh=(m.o-m.ob)/2,s=rect(Lt,L);p.xs.forEach(x=>s.holes.push(...winHoles(p.wst,x+sh,p.wy,p.ws,p.wh)));
+    P.push(part('roof',T('roof'),2,s,[['alongHouse',Lt],['toEdge',L],...(H>0?[['overhang',m.o]]:[]),...winTxt(p),['slope',deg(a)+'°']],{edit:true,sketch:{ang:deg(a),len:L},more:winMarks(p,p.xs.map(x=>x+sh),-Lt/2),note:sh&&p.n?'flipRoof':''}));}
     if(m.chim){const {c,h}=m.chim,lo=r5(h-c*Math.tan(a)),hi=r5(h-t*Math.tan(a)),ci=r5(c-2*t);/* nearest half cm: off by at most 2–3 mm, which the icing takes up */
-      P.push(part('chim',T('chim'),2,poly([[0,h-lo],[c,0],[c,h],[0,h]]),[['width',c],['highEdge',h],['lowEdge',lo],['slantCut',r5(Math.hypot(c,h-lo))],['angle',deg(a)+'°']],{set:'chim',slant:{a:[0,h-lo],b:[c,0],ang:deg(a),at:'b'},low:[0,h-lo,h]}));
+      P.push(part('chim',T('chim'),2,poly([[0,h-lo],[c,0],[c,h],[0,h]]),[['width',c],['highEdge',h],['lowEdge',lo],['slantCut',Math.hypot(c,h-lo)],['angle',deg(Math.atan2(h-lo,c))+'°']],{set:'chim',outline:[[0,h-lo],[c,0]],low:[0,h-lo,h]}));
       P.push(part('chimT',T('chimT'),1,rect(ci,hi),[['width',ci],['height',hi]],{set:'chim'}));
       P.push(part('chimS',T('chimS'),1,rect(ci,dn5(lo)),[['width',ci],['height',dn5(lo)]],{set:'chim'}));}
     if(m.tw){const {s,h,r}=m.tw,sb=s+1,sl=up5(Math.hypot(r,sb/2));
       P.push(part('tower',T('tower'),2,rect(s,h),[['width',s],['height',h]],{set:'tw'}));
       P.push(part('towerN',T('towerN'),2,rect(dn5(s-2*t),h),[['width',dn5(s-2*t)],['height',h]],{set:'tw'}));
-      P.push(part('spire',T('spire'),4,poly([[-sb/2,0],[sb/2,0],[0,sl]]),[['base',sb],['height',sl]],{set:'tw'}));}
+      P.push(part('spire',T('spire'),4,poly([[-sb/2,0],[sb/2,0],[0,sl]]),[['base',sb],['height',sl],['slantCut',Math.hypot(sb/2,sl)],['angle',deg(Math.atan2(sl,sb/2))+'°']],{set:'tw',sym:true,outline:[[sb/2,0],[0,sl],[-sb/2,0]]}));}
   }
   if(m.type==='man'){const q=manDims(m),pb=propDims({Hh:m.Hm,B:q.w});
     P.push(part('man',T('m_man'),1,manShape(m),[['width',q.w],['height',m.Hm],['headD',q.hd],['armH',q.arm],['legGap',q.gap]],
-      {marks:[[[-q.hd/2,q.hy],[q.hd/2,q.hy],[0,0],f(q.hd)],[[q.xa,q.ay0],[q.xa,q.ay1],[1.2,0],f(q.arm)],[[0,0],[0,q.gap],[.5,0],f(q.gap)]]}));
-    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b]]));}
+      {marks:[[[-q.hd/2,q.hy],[q.hd/2,q.hy],[0,0],f(q.hd)],[[-q.xa,q.ay0],[-q.xa,q.ay1],[-1.2,0],f(q.arm)],[[0,0],[0,q.gap],[.5,0],f(q.gap)]],/* the arm on the left, the full height on the right */
+       sym:true,outline:[[r5(q.k),q.ny],...q.q,[-r5(q.k),q.ny]],more:[[[-r5(q.k),q.ny],[r5(q.k),q.ny],[0,0],f(2*r5(q.k))],[[-q.q[2][0],q.q[2][1]],[q.q[2][0],q.q[2][1]],[0,0],f(2*q.q[2][0])]]}));
+    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b],['slantCut',Math.hypot(pb.b,pb.h)],['angle',deg(Math.atan2(pb.h,pb.b))+'°']],{hLeft:true,outline:[[pb.b,0],[0,pb.h]]}));}
   if(m.type==='tree'){const {B,Hh}=m,pb=propDims(m);
     {const q=treePts(m),tips=[q[2],q[4],q[6]],ins=[q[3],q[5]],tr=q[1][1];
     P.push(part('tree',T('tree'),1,treeShape(m),[['width',B],['height',Hh],['trunk',`${f(3)} × ${f(tr)} ${UNIT}`],
       ...tips.map(([x,y],i)=>[T('tierK',i+1),`↔ ${f(x)} · ↑ ${f(y)} ${UNIT}`]),...ins.map(([x,y],i)=>[T('notchK',i+1),`↔ ${f(x)} · ↑ ${f(y)} ${UNIT}`])].map(([k,v])=>[k,v]),
       {marks:[...tips.map(([x,y],i)=>[[0,y],[x,y],[0,.9],f(x)]),...tips.slice(1).map(([x,y],i)=>[[-B/2,0],[-B/2,y],[-1.4-1.6*i,0],f(y)]),[[1.5,0],[1.5,tr],[.9,0],f(tr)]]}));}
-    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b]]));}
+    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b],['slantCut',Math.hypot(pb.b,pb.h)],['angle',deg(Math.atan2(pb.h,pb.b))+'°']],{hLeft:true,outline:[[pb.b,0],[0,pb.h]]}));}
   if(m.type==='sled'){const {L,h,w,t}=m,sl=r5(L*.5),bh=r5(h*.7);
     {const q=runnerPts(m);P.push(part('runner',T('runner'),2,runnerShape(m),[['length',L],['height',q.H],['seatH',q.sh],['noseH',h],['noseFrom',q.nb],['backBot',q.bb],['backTop',q.bt]],
-      {marks:[[[L*.4,0],[L*.4,q.sh],[.4,0],f(q.sh)],[[L,0],[L,h],[2.4,0],f(h)],[[0,0],[q.nb,0],[0,-2.7],f(q.nb)],[[0,q.sh],[q.bb,q.sh],[0,-.9],f(q.bb)],[[0,q.H],[q.bt,q.H],[0,.9],f(q.bt)],[[q.ni,q.sh],[L,q.sh],[0,-.9],f(L-q.ni)]]}));}
+      {hLeft:true,far:{w:3.7},outline:[[q.nt,h],[q.ni,q.sh],[q.bb,q.sh],[q.bt,q.H],[0,q.H]],more:[[[q.nt,h],[L,h],[0,.8],f(L-q.nt)]],/* the back is measured on the left, the nose on the right */
+       marks:[[[L*.4,0],[L*.4,q.sh],[.4,0],f(q.sh)],[[L,0],[L,h],[1.3,0],f(h)],[[0,0],[q.nb,0],[0,-1.2],f(q.nb)],[[0,q.sh],[q.bb,q.sh],[0,-.9],f(q.bb)],[[0,q.H],[q.bt,q.H],[0,.9],f(q.bt)],[[q.ni,q.sh],[L,q.sh],[0,-.9],f(L-q.ni)]]}));}
     P.push(part('seat',T('seat'),1,rect(sl,dn5(w-2*t)),[['length',sl],['width',dn5(w-2*t)]]));
     P.push(part('backr',T('backr'),1,rect(dn5(w-2*t),bh),[['width',dn5(w-2*t)],['height',bh]]));}
   if(m.type==='well'){const {a,hw,ph,rr,o:ov,t}=m,b=Math.atan2(rr,a/2),Lr=up5(Math.hypot(a/2,rr)+ov),rw=up5(a+2*t+1.6);
     P.push(part('wallA',T('wallA'),2,rect(a,hw),[['length',a],['height',hw]]));
-    P.push(part('wallB',T('wallB'),2,rect(dn5(a-2*t),hw),[['length',dn5(a-2*t)],['height',hw]]));
+    P.push(part('wallB',T('wallB'),2,rect(dn5(a-2*t),hw),[['length',dn5(a-2*t)],['height',hw]],{note:'optNote',opt:true}));
     {const pw=wellPost(m),sh=r5(hw+(a/2-pw/2)*.8);/* glued flat over the side wall from the ground up: it cannot tip over */
     P.push(part('wframe',T('wframe'),2,wellFrame(m),[['width',a],['height',ph],['lowPart',hw],['postW',pw],['gableH',rr],['angle',deg(b)+'°']],
-      {marks:[[[a/2,0],[a/2,hw],[1.3,0],f(hw)],[[-pw/2,(sh+ph-rr)/2],[pw/2,(sh+ph-rr)/2],[0,0],f(pw)],[[-a/2,ph-rr],[-a/2,ph],[-1.3,0],f(rr)]]}));}
-    P.push(part('roof',T('roof'),2,rect(rw,Lr),[['length',rw],['width',Lr],['angle',deg(b)+'°']]));}
+      {far:{h:1},sym:true,outline:[[a/2,hw],[pw/2,sh],[pw/2,ph-rr],[a/2,ph-rr],[0,ph],[-a/2,ph-rr],[-pw/2,ph-rr],[-pw/2,sh],[-a/2,hw]],
+       marks:[[[-a/2,0],[-a/2,hw],[-1.3,0],f(hw)],[[-pw/2,(sh+ph-rr)/2],[pw/2,(sh+ph-rr)/2],[0,0],f(pw)],[[-a/2,ph-rr],[-a/2,ph],[-1.3,0],f(rr)]]}));}
+    P.push(part('roof',T('roof'),2,rect(rw,Lr),[['length',rw],['width',Lr],['angle',deg(b)+'°']],{sketch:{ang:deg(b),len:Lr}}));}
   return{P,plans};
 }
 const wellPost=m=>r5(Math.max(2.5,m.a*.25));
@@ -480,7 +498,7 @@ function drawShape(shape,W,H,{labels=false,hw=0,stroke='#6b3a17',fill='#d08a48',
     if(hw>0&&hw<bh-.01){const xl=X(b.x0)-7;lab+=vd(xl,Y(b.y0),Y(hw))+t(xl-5,Y(hw/2)+4,f(hw),'end');}}
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${shapePath(shape,X,Y)}" fill-rule="evenodd" fill="${fill}" stroke="${stroke}" stroke-width="${labels?2:1.4}" stroke-linejoin="round"/>${lab}</svg>`;
 }
-function info(p,short){return `<h3>${p.name}</h3><div class="cnt">${T('need',p.count)}${p.count>1?' '+T('oneSt'):''}</div>${short?drawShape(p.shape,240,150,{labels:true,hw:p.hw}):`<div class="pv"></div><p class="pvhint">${T('turnIt')}</p>${p.set?`<p class="sethead">${T('setHead',P.filter(q=>q.set===p.set).reduce((n,q)=>n+q.count,0))}</p><div class="setlist">${P.filter(q=>q.set===p.set).map(q=>`<button type="button" class="setb${q.id===p.id?' on':''}" data-id="${q.id}"><b>${q.name}${q.count>1?` <em class="setn">×${q.count}</em>`:''}</b><span>${q.size} ${UNIT}</span></button>`).join('')}</div>`:''}`}<dl>${p.dims.map(([k,v])=>`<dt>${k}</dt><dd>${typeof v==='number'?f(v)+' '+UNIT:v}</dd>`).join('')}</dl>${short&&p.edit?`<p class="more">${T('clickWall')}</p>`:''}`;}
+function info(p,short){return `<h3>${p.name}</h3><div class="cnt">${T('need',p.count)}${p.count>1?' '+T('oneSt'):''}</div>${short?drawShape(p.shape,240,150,{labels:true,hw:p.hw}):`<div class="pv"></div><p class="pvhint">${T('turnIt')}</p>${hasMore(p)?`<label class="sw fullsw"><span><b>${T('full2')}</b><small>${T('full2Sub')}</small></span><input type="checkbox" id="fulld"${state.full?' checked':''}></label>${state.full&&p.sketch?roofSketch(p.sketch):''}`:''}${p.note?`<p class="note">${T(p.note)}</p>`:''}${p.set?`<p class="sethead">${T('setHead',P.filter(q=>q.set===p.set).reduce((n,q)=>n+q.count,0))}</p><div class="setlist">${P.filter(q=>q.set===p.set).map(q=>`<button type="button" class="setb${q.id===p.id?' on':''}" data-id="${q.id}"><b>${q.name}${q.count>1?` <em class="setn">×${q.count}</em>`:''}</b><span>${q.size} ${UNIT}</span></button>`).join('')}</div>`:''}`}<dl>${p.dims.filter(d=>state.full||!EXTRA[d[2]]).map(([k,v])=>`<dt>${k}</dt><dd>${typeof v==='number'?f(v)+' '+UNIT:v}</dd>`).join('')}</dl>${short&&p.edit?`<p class="more">${T('clickWall')}</p>`:''}`;}
 function dimsOf(m){const u=' '+UNIT;if(m.type==='house')return`${f(m.W)} × ${f(m.D)} × ${f(m.H+m.R)}`+u;if(m.type==='tree')return`${f(m.B)} × ${f(m.Hh)}`+u;if(m.type==='man'){const q=manDims(m);return`${f(q.w)} × ${f(m.Hm)}`+u;}if(m.type==='sled')return`${f(m.L)} × ${f(m.w)} × ${f(m.h*1.25)}`+u;return`${f(m.a)} × ${f(m.a)} × ${f(m.ph)}`+u;}
 function doorIcon(st){const s=new THREE.Shape();s.moveTo(-5,0);if(st!=='none'){const d=st==='round'?[5,5.9]:st==='gothic'?[3.6,6.6]:[3.8,6.6];doorPath(s,st,d[0],d[1]);}s.lineTo(5,0);s.lineTo(5,8);s.lineTo(-5,8);s.lineTo(-5,0);return drawShape(s,40,36,{stroke:'#fff',pad:3});}
 function winIcon(st){const s=poly([[-5,0],[5,0],[5,8],[-5,8]]);s.holes.push(...winHoles(st,0,4,4,5));return drawShape(s,40,36,{stroke:'#fff',pad:3});}
@@ -493,8 +511,12 @@ function renderMenu(){
 
 /* ---------- 3D scene ---------- */
 const stage=$('stage'),tip=$('tip');
+renderMenu();booted();/* the menu comes first: it must work even where 3D is not available (search robots, old devices) */
+let renderer=null;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){}
+if(!renderer){['langbox','soundbox','tourbtn'].forEach(i=>$(i).hidden=true);
+  $('menu').addEventListener('click',e=>{if(!e.target.closest('.card'))return;e.preventDefault();document.querySelector('[data-i=lead]').textContent=T('loadFail');scrollTo(0,0);});
+  break app;}
 $('load').remove();
-const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
@@ -657,16 +679,19 @@ function buildHouse(m){
   if(H>0)[1,-1].forEach(s=>{const me=slab(byId('side').shape,t,'side');me.rotation.y=s*Math.PI/2;me.position.x=s*(W/2-t);});
   const rg=new THREE.ExtrudeGeometry(byId('roof').shape,{depth:t,bevelEnabled:false,curveSegments:16});
   rg.applyMatrix4(new THREE.Matrix4().set(0,-1,0,L/2, 0,0,1,-t/2, -1,0,0,0, 0,0,0,1));/* stencil: eave at y=0, ridge at y=L */
+  const zc=(o-m.ob)/2,Lt=D+o+m.ob;let rgM=null;/* a panel that is longer at the front: the second one is the same stencil turned over */
+  if(zc){const src=byId('roof').shape,fl=q=>q.map(v=>new THREE.Vector2(-v.x,v.y)).reverse(),ms=new THREE.Shape(fl(src.getPoints(16)));src.holes.forEach(h=>ms.holes.push(new THREE.Path(fl(h.getPoints(16)))));
+    rgM=new THREE.ExtrudeGeometry(ms,{depth:t,bevelEnabled:false});rgM.applyMatrix4(new THREE.Matrix4().set(0,-1,0,L/2, 0,0,1,-t/2, -1,0,0,0, 0,0,0,1));}
   [1,-1].forEach(sx=>{
-    const me=add(new THREE.Mesh(rg,[roofFace(1/(4*k),1/(4*k)),doughM(.3,.3,true)]),'roof',true);
-    me.position.set(sx*(Math.cos(a)*L/2+Math.sin(a)*t/2),top-Math.sin(a)*L/2+Math.cos(a)*t/2,0);me.rotation.set(0,sx>0?0:Math.PI,-a);
+    const me=add(new THREE.Mesh(sx<0&&zc?rgM:rg,[roofFace(1/(4*k),1/(4*k)),doughM(.3,.3,true)]),'roof',true);
+    me.position.set(sx*(Math.cos(a)*L/2+Math.sin(a)*t/2),top-Math.sin(a)*L/2+Math.cos(a)*t/2,zc);me.rotation.set(0,sx>0?0:Math.PI,-a);
     const ex=sx*(Math.cos(a)*L+Math.sin(a)*t),ey=top-Math.sin(a)*L+Math.cos(a)*t*.5;
-    const ic=add(new THREE.Mesh(new THREE.CylinderGeometry(t*.55,t*.55,D+2*o,10),icingM),'roof');ic.rotation.x=Math.PI/2;ic.position.set(ex,ey,0);
+    const ic=add(new THREE.Mesh(new THREE.CylinderGeometry(t*.55,t*.55,Lt,10),icingM),'roof');ic.rotation.x=Math.PI/2;ic.position.set(ex,ey,zc);
     const n=Math.max(4,Math.round(L/(1.6*k)));
-    for(let i=1;i<n;i++){const s=L*i/n;[1,-1].forEach(sz=>add(bead(t*.5,icingM),'roof').position.set(sx*(Math.cos(a)*s+Math.sin(a)*t),top-Math.sin(a)*s+Math.cos(a)*t,sz*(D/2+o)));}
-    for(let i=0;i<Math.round((D+2*o)/(1.4*k));i++){const len=(.6+rnd()*.9)*k,c=add(new THREE.Mesh(new THREE.ConeGeometry(t*.35,len,6),icingM),'roof');c.rotation.x=Math.PI;c.position.set(ex,ey-len/2,-(D/2+o)+(i+.5)*1.4*k);}
+    for(let i=1;i<n;i++){const s=L*i/n;[1,-1].forEach(sz=>add(bead(t*.5,icingM),'roof').position.set(sx*(Math.cos(a)*s+Math.sin(a)*t),top-Math.sin(a)*s+Math.cos(a)*t,sz>0?D/2+o:-(D/2+m.ob)));}
+    for(let i=0;i<Math.round(Lt/(1.4*k));i++){const len=(.6+rnd()*.9)*k,c=add(new THREE.Mesh(new THREE.ConeGeometry(t*.35,len,6),icingM),'roof');c.rotation.x=Math.PI;c.position.set(ex,ey-len/2,-(D/2+m.ob)+(i+.5)*1.4*k);}
   });
-  const rr=t*(state.deco?.7:.4),ridge=add(new THREE.Mesh(new THREE.CylinderGeometry(rr,rr,D+2*o,10),mat({color:0xf4efe6,roughness:.7})),'roof',false,true);ridge.rotation.x=Math.PI/2;ridge.position.set(0,top+t*.75,0);
+  const rr=t*(state.deco?.7:.4),ridge=add(new THREE.Mesh(new THREE.CylinderGeometry(rr,rr,Lt,10),mat({color:0xf4efe6,roughness:.7})),'roof',false,true);ridge.rotation.x=Math.PI/2;ridge.position.set(0,top+t*.75,zc);
   for(let i=0;i<5;i++){const g=add(bead(t*1.1,mat({color:candyC[i%5],roughness:.35})),'roof');g.scale.y=.8;g.position.set(0,top+t*1.9,-(D/2)+(i+.5)*D/5);}
   if(m.chim){const {c,h}=m.chim,tn=Math.tan(a),x=W/4,z=plans.roof.cz,yd=top-tn*(x+c/2)+t/Math.cos(a),hb=h+t*.6;/* yd: roof surface on the low side */
     const ci=c-2*t,hi=r5(h-t*tn),lo=dn5(r5(h-c*tn));/* four walls cut exactly like the stencils, open at the top like the real one */
@@ -757,7 +782,7 @@ function build(keepCam){
   controls.minDistance=s*.5;
   if(!keepCam){camera.position.copy(home.pos);controls.target.copy(home.tgt);controls.autoRotate=!still;}
   controls.update();
-  $('parts').innerHTML=P.map(p=>`<tr data-id="${p.id}"><td>${p.name}</td><td>${p.count}</td><td>${p.size}</td></tr>`).join('');
+  $('parts').innerHTML=P.map(p=>`<tr data-id="${p.id}"><td>${p.name}${p.opt?`<small class="optl">${T('optTag')}</small>`:''}</td><td>${p.count}</td><td>${p.size}</td></tr>`).join('');
   const area=P.reduce((s,p)=>s+p.area*p.count,0),n=P.reduce((s,p)=>s+p.count,0),sheets=Math.max(1,Math.ceil(area*1.3/1200));
   $('sum').innerHTML=T('sum',`<b>${n}</b>`,`<b>${Math.round(area)}</b>`,`<b>${f(cur.t*10)}</b>`,`<b>${sheets}</b>`);
   $('pnote').textContent=cur.type==='house'&&cur.H>0?T('noteSides'):cur.type==='tree'?T('noteTree'):cur.type==='man'?T('noteMan'):'';
@@ -795,7 +820,6 @@ function sizeUI(){const list=SZ[cur.type];$('sizebox').hidden=!list;if(!list)ret
   if(act&&(act.startsWith('s-'))&&$(act))$(act).focus();}
 /* three ready sizes for houses: standard, big and giant */
 const PRESETS=[['pStd',1],['pBig',1.3],['pGiant',1.6]];
-const presetVal=(b,q,f)=>b[q]<=0?b[q]:Math.round(b[q]*f*2)/2;
 /* drop anything that matches the model again, so "reset" only shows when something really changed */
 function tidySizes(id){const b=MODELS.find(x=>x.id===id),s=state.sizes[id];if(!s)return;const base=baseOf(id);
   Object.keys(s).forEach(k=>{if(k==='f'?s.f===1:k==='ch'?!!s.ch===!!b.ch:Math.abs(s[k]-base[k])<.01)delete s[k];});
@@ -810,6 +834,7 @@ function highlight(){
 const ob=(k,v,on,body,dis)=>`<button class="opt" type="button" data-k="${k}" data-v="${v}" aria-pressed="${on}"${dis?' disabled':''}>${body}</button>`;
 function editor(id){
   if(cur.type!=='house'||!['front','back','side','roof'].includes(id))return cur.type==='house'?`<p class="note">${T('pickWall')}</p>`:'';
+  if(id==='back'&&cur.tw)return `<h4>${T('back')}</h4><p class="note">${T('twBack')}</p>`;
   const w=id,c=state.walls[w],p=plans[w];if(!c)state.walls[w]=JSON.parse(JSON.stringify(DEF[w]));const two=w==='side'||w==='roof';let h=`<h4>${w==='side'?T('sides'):T(w)}${two?` <span>(${T('bothSame')})</span>`:''}</h4>`;
   if(w==='front'){
     h+=`<h4>${T('door')}</h4><div class="opts">${Object.keys(DOORS).map(k=>ob('door',k,c.door===k,doorIcon(k)+T(DOORS[k]))).join('')}</div>`;
@@ -830,41 +855,73 @@ function pvInit(){if(pvR)return;pvR=new THREE.WebGLRenderer({antialias:true,alph
   pvC=new THREE.PerspectiveCamera(30,1.3,.1,2000);pvCtl=new THREE.OrbitControls(pvC,pvR.domElement);
   pvCtl.enableZoom=false;pvCtl.enablePan=false;pvCtl.enableDamping=true;pvCtl.rotateSpeed=.7;}
 function pvClear(){if(!pvG)return;pvS.remove(pvG);pvG.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)mats(o).forEach(m=>{if(m.map&&m.map.isCanvasTexture)m.map.dispose();m.dispose();});});pvG=null;}
-function pvLabel(txt,size){const c=document.createElement('canvas'),g=c.getContext('2d'),fs=56,font=`800 ${fs}px Nunito, "Segoe UI", Arial, sans-serif`;g.font=font;
+function pvLabel(txt,size,color){const c=document.createElement('canvas'),g=c.getContext('2d'),fs=56,font=`800 ${fs}px Nunito, "Segoe UI", Arial, sans-serif`;g.font=font;
   const w=Math.ceil(g.measureText(txt).width+fs*.7),h=Math.round(fs*1.45);c.width=w;c.height=h;
   g.fillStyle='rgba(10,15,34,.88)';g.beginPath();if(g.roundRect)g.roundRect(0,0,w,h,h/2);else g.rect(0,0,w,h);g.fill();
-  g.font=font;g.fillStyle='#ffd98a';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2+2);
+  g.font=font;g.fillStyle=color||'#ffd98a';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,w/2,h/2+2);
   const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true,toneMapped:false}));sp.scale.set(size*w/h,size,1);sp.renderOrder=10;return sp;}
-function pvDim(g,a,b,off,txt,k,z){/* a measurement: extension lines, the line itself with end ticks, and its number */
-  const V=(x,y)=>new THREE.Vector3(x,y,z),A=V(a[0]+off[0],a[1]+off[1]),B=V(b[0]+off[0],b[1]+off[1]),d=new THREE.Vector3().subVectors(B,A).normalize(),n=new THREE.Vector3(-d.y,d.x,0).multiplyScalar(k*.25);
-  const pts=[V(a[0],a[1]),A,V(b[0],b[1]),B,A,B,A.clone().add(n),A.clone().sub(n),B.clone().add(n),B.clone().sub(n)];
-  const ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffd98a,depthTest:false,transparent:true,opacity:.95,toneMapped:false}));ln.renderOrder=9;g.add(ln);
-  const ol=Math.hypot(off[0],off[1])||1,lb=pvLabel(txt,k*1.5);lb.position.set((A.x+B.x)/2+off[0]/ol*k*1.2,(A.y+B.y)/2+off[1]/ol*k*1.2,z);g.add(lb);}
+/* where a small label can go so that it never covers another label: tries its own place first, then moves aside */
+function pvPlace(labs,segs,ring,k){
+  const inside=(x,y)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c;}return c;};
+  const hitSeg=(l,x,y,s)=>{const X0=x-l.w/2,X1=x+l.w/2,Y0=y-l.h/2,Y1=y+l.h/2;let t0=0,t1=1;const [a,b]=s,dx=b[0]-a[0],dy=b[1]-a[1];
+    for(const [p,q] of [[-dx,a[0]-X0],[dx,X1-a[0]],[-dy,a[1]-Y0],[dy,Y1-a[1]]]){if(Math.abs(p)<1e-9){if(q<0)return false;}else{const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r;}else{if(r<t0)return false;if(r<t1)t1=r;}}}return t0<t1;};
+  const gap=k*.16,cost=(l,x,y)=>{let c=Math.hypot(x-l.px,y-l.py)/k;
+    labs.forEach(o=>{if(o===l||o.x===undefined)return;const ox=(l.w+o.w)/2+gap-Math.abs(x-o.x),oy=(l.h+o.h)/2+gap-Math.abs(y-o.y);if(ox>0&&oy>0)c+=300+300*ox*oy/(l.w*l.h);
+      if(o.ld&&hitSeg(l,x,y,o.ld))c+=8;});
+    segs.forEach(s=>{if(hitSeg(l,x,y,s))c+=5;});
+    if(!l.inn){[[0,0],[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([u,v])=>{if(inside(x+u*l.w,y+v*l.h))c+=1.6;});}
+    return c;};
+  for(let pass=0;pass<4;pass++)labs.forEach(l=>{let best=null,bc=1e9;
+    for(let r=0;r<=14;r++)for(let i=0;i<(r?20:1);i++){const u=i*Math.PI/10,x=l.px+Math.cos(u)*r*k*.45,y=l.py+Math.sin(u)*r*k*.45,c=cost(l,x,y);if(c<bc-1e-6){bc=c;best=[x,y];}}
+    [l.x,l.y]=best;l.ld=Math.hypot(l.x-l.px,l.y-l.py)>k*.9?[[l.ax,l.ay],[l.x,l.y]]:null;});}
+/* the straight edges of a piece that are worth measuring one by one */
+const slanted=(a,b)=>Math.abs(a[0]-b[0])>.02&&Math.abs(a[1]-b[1])>.02;
+const edgesOf=p=>{const o=p.outline||[];return o.slice(0,-1).map((a,i)=>[a,o[i+1]]).filter(([a,b])=>a&&b);};
+const hasMore=p=>!!(p.sketch||(p.more&&p.more.length)||edgesOf(p).some(([a,b])=>slanted(a,b)));
+/* two roof panels seen from the end of the house: their length and how steeply they lean */
+function roofSketch({ang,len}){const a=ang*Math.PI/180,k=Math.min(92/Math.cos(a),78/Math.sin(a)),dx=Math.cos(a)*k,dy=Math.sin(a)*k,X=130,Y=30,yb=Y+dy;
+  const tx=(x,y,s,c,an='middle')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="14" font-weight="800" fill="${c}">${s}</text>`;
+  const r=26,ex=X-dx,arc=`M${(ex+r).toFixed(1)} ${yb.toFixed(1)}A${r} ${r} 0 0 0 ${(ex+r*Math.cos(a)).toFixed(1)} ${(yb-r*Math.sin(a)).toFixed(1)}`;
+  return `<svg class="rsk" viewBox="0 0 260 ${(yb+16).toFixed(0)}" aria-hidden="true"><path d="M${ex.toFixed(1)} ${yb.toFixed(1)}L${X} ${Y}L${(X+dx).toFixed(1)} ${yb.toFixed(1)}" fill="none" stroke="#d08a48" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M${ex.toFixed(1)} ${yb.toFixed(1)}H${(X+dx).toFixed(1)}" stroke="#9fd3ff" stroke-dasharray="4 4"/><path d="${arc}" fill="none" stroke="#9fd3ff" stroke-width="1.6"/>${tx(ex+r+6,yb-6,ang+'°','#9fd3ff','start')}${tx(X,Y-13,(180-2*ang)+'°','#9fd3ff')}${tx(X+dx/2+Math.sin(a)*14+4,Y+dy/2-Math.cos(a)*10,f(len)+' '+UNIT,'#ffd98a','start')}</svg>`;}
 function pvShow(p){const host=$('sel').querySelector('.pv');if(!host)return;pvInit();pvClear();host.appendChild(pvR.domElement);
-  const w=host.clientWidth||280,h=Math.round(w*.9);pvR.setSize(w,h);pvC.aspect=w/h;pvC.updateProjectionMatrix();
-  const t=cur.t||.6,bb=bbox(p.shape),bw=bb.x1-bb.x0,bh=bb.y1-bb.y0,k=Math.max(bw,bh)*.075,z=t+.02,g=new THREE.Group();
+  const full=state.full&&hasMore(p),w=host.clientWidth||280,h=Math.round(w*(full?1.12:.9));pvR.setSize(w,h);pvC.aspect=w/h;pvC.updateProjectionMatrix();
+  const t=cur.t||.6,bb=bbox(p.shape),bw=bb.x1-bb.x0,bh=bb.y1-bb.y0,k=Math.max(bw,bh)*(full?.062:.075),z=t+.02,g=new THREE.Group();
   g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(p.shape,{depth:t,bevelEnabled:false,curveSegments:20}),[doughM(),doughM(.12,.12,true)]));
-  const U=v=>`${f(v)}`;
-  pvDim(g,[bb.x0,bb.y0],[bb.x1,bb.y0],[0,-k*1.3],U(bw),k,z);
-  pvDim(g,[bb.x1,bb.y0],[bb.x1,bb.y1],[k*1.3,0],U(bh),k,z);
-  if(p.hw>0&&p.hw<bh-.01)pvDim(g,[bb.x0,bb.y0],[bb.x0,bb.y0+p.hw],[-k*1.3,0],U(p.hw),k,z);
-  if(p.slant){const {a,b,ang,at}=p.slant,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);let nx=dy/L,ny=-dx/L;
-    const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if((mx+nx-(bb.x0+bb.x1)/2)**2+(my+ny-(bb.y0+bb.y1)/2)**2<(mx-(bb.x0+bb.x1)/2)**2+(my-(bb.y0+bb.y1)/2)**2){nx=-nx;ny=-ny;}/* outward */
-    pvDim(g,a,b,[nx*k*1.6,ny*k*1.6],U(r5(L)),k,z);
-    /* the angle: a dashed level line from the corner and an arc up to the slope */
-    const P0=at==='a'?a:b,Q=at==='a'?b:a,sx=Math.sign(Q[0]-P0[0])||1,ra=k*2.6,a0=sx>0?0:Math.PI,a1=Math.atan2(Q[1]-P0[1],Q[0]-P0[0]);
-    const lv=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(P0[0],P0[1],z),new THREE.Vector3(P0[0]+sx*ra*1.35,P0[1],z)]),new THREE.LineDashedMaterial({color:0x9fd3ff,dashSize:k*.35,gapSize:k*.25,depthTest:false,transparent:true,toneMapped:false}));lv.computeLineDistances();lv.renderOrder=9;g.add(lv);
-    const arc=[];for(let i=0;i<=24;i++){const u=a0+(a1-a0)*i/24;arc.push(new THREE.Vector3(P0[0]+Math.cos(u)*ra,P0[1]+Math.sin(u)*ra,z));}
-    const al=new THREE.Line(new THREE.BufferGeometry().setFromPoints(arc),new THREE.LineBasicMaterial({color:0x9fd3ff,depthTest:false,transparent:true,toneMapped:false}));al.renderOrder=9;g.add(al);
-    const um=(a0+a1)/2,lb=pvLabel(ang+'°',k*1.4);lb.material.map.image&&0;lb.position.set(P0[0]+Math.cos(um)*(ra+k*1.6),P0[1]+Math.sin(um)*(ra+k*1.6),z);g.add(lb);}
-  (p.marks||[]).forEach(([a,b,o,txt])=>pvDim(g,a,b,[o[0]*k,o[1]*k],txt,k*.8,z));
-  if(p.low){const [x,y0,y1]=p.low;pvDim(g,[x,y0],[x,y1],[-k*1.3,0],U(y1-y0),k,z);}
-  if(p.door){const {dw,dh}=p.door;pvDim(g,[-dw/2,bb.y0],[-dw/2,dh],[-k*.2,0].map(v=>v),U(dh),k*.8,z);pvDim(g,[-dw/2,dh],[dw/2,dh],[0,k*.9],U(dw),k*.8,z);
-    const sg=(bw-dw)/2;if(sg>.01){pvDim(g,[dw/2,bb.y0],[bb.x1,bb.y0],[0,k*1.1],U(sg),k*.8,z);/* the same on both sides: shown once, clear of the door height */}}
-  const cx=(bb.x0+bb.x1)/2,cy=(bb.y0+bb.y1)/2;g.position.set(-cx,-cy,-t/2);pvG=new THREE.Group();pvG.add(g);pvS.add(pvG);
-  const r=Math.max(bw,bh)/2+k*4,dist=r/Math.tan(pvC.fov*Math.PI/360)/Math.min(1,pvC.aspect);
-  pvC.position.set(dist*.22,dist*.1,dist*.97);pvCtl.target.set(0,0,0);pvCtl.update();pvR.render(pvS,pvC);}
+  const labs=[],segs=[],shown=[],BLUE=0x9fd3ff,GOLD=0xffd98a;
+  const line=(pts,color,op=.95)=>{const ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(q=>new THREE.Vector3(q[0],q[1],z))),new THREE.LineBasicMaterial({color,depthTest:false,transparent:true,opacity:op,toneMapped:false}));ln.renderOrder=9;g.add(ln);};
+  const label=(txt,size,ax,ay,nx,ny,o={})=>{const sp=pvLabel(txt,size,o.blue?'#9fd3ff':undefined),W=sp.scale.x,H=sp.scale.y,d=Math.max(o.min||0,Math.abs(nx)*W/2+Math.abs(ny)*H/2+k*.22);
+    labs.push({sp,w:W,h:H,ax,ay,px:ax+nx*d,py:ay+ny*d,inn:o.inn,blue:o.blue});};
+  /* a measurement: extension lines, the line itself with end ticks, and its number */
+  const dim=(a,b,off,txt,s,inn)=>{const A=[a[0]+off[0],a[1]+off[1]],B=[b[0]+off[0],b[1]+off[1]],L=Math.hypot(B[0]-A[0],B[1]-A[1])||1,n=[-(B[1]-A[1])/L*s*.25,(B[0]-A[0])/L*s*.25],ol=Math.hypot(off[0],off[1]);
+    line([a,A,b,B,A,B,[A[0]+n[0],A[1]+n[1]],[A[0]-n[0],A[1]-n[1]],[B[0]+n[0],B[1]+n[1]],[B[0]-n[0],B[1]-n[1]]],GOLD);segs.push([A,B]);shown.push([a,b]);
+    label(txt,s*1.5,(A[0]+B[0])/2,(A[1]+B[1])/2,ol?off[0]/ol:0,ol?off[1]/ol:0,{min:ol?s*1.2:0,inn});};
+  const U=v=>`${f(v)}`,far=p.far||{};
+  dim([bb.x0,bb.y0],[bb.x1,bb.y0],[0,-k*(far.w||1.3)],U(bw),k);
+  if(p.hLeft)dim([bb.x0,bb.y0],[bb.x0,bb.y1],[-k*1.3,0],U(bh),k);else dim([bb.x1,bb.y0],[bb.x1,bb.y1],[k*1.3,0],U(bh),k);
+  if(p.hw>0&&p.hw<bh-.01)dim([bb.x0,bb.y0],[bb.x0,bb.y0+p.hw],[-k*1.3,0],U(p.hw),k);
+  const inn=(a,b,o)=>{const m=[(a[0]+b[0])/2+o[0]*k,(a[1]+b[1])/2+o[1]*k];return m[0]>bb.x0+.01&&m[0]<bb.x1-.01&&m[1]>bb.y0+.01&&m[1]<bb.y1-.01;};
+  [...(p.marks||[]),...(full?p.more||[]:[])].forEach(([a,b,o,txt])=>dim(a,b,[o[0]*k,o[1]*k],txt,k*.8,inn(a,b,o)));
+  if(p.low){const [x,y0,y1]=p.low;dim([x,y0],[x,y1],[-k*1.3,0],U(y1-y0),k);}
+  if(p.door){const {dw,dh}=p.door;dim([-dw/2,bb.y0],[-dw/2,dh],[-k*.2,0],U(dh),k*.8,true);dim([-dw/2,dh],[dw/2,dh],[0,k*.9],U(dw),k*.8,true);
+    const sg=(bw-dw)/2;if(sg>.01)dim([dw/2,bb.y0],[bb.x1,bb.y0],[0,k*1.1],U(sg),k*.8,true);/* the same on both sides: shown once, clear of the door height */}
+  if(full){/* every edge: its length, and for a slanted one how far it leans from a level line. On a symmetrical piece lengths stand on the right, angles on the left */
+    const ring=pts(p.shape),inP=(x,y)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c;}return c;};
+    const near=(u,v)=>Math.hypot(Math.abs(u[0])-Math.abs(v[0]),u[1]-v[1])<.03,dup=(a,b)=>shown.some(([u,v])=>(near(a,u)&&near(b,v))||(near(a,v)&&near(b,u)));
+    edgesOf(p).forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.05)return;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,sl=slanted(a,b);
+      let nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L;const e=Math.min(.1,L*.2);if(inP(mx+nx*e,my+ny*e)){nx=-nx;ny=-ny;}
+      if((!p.sym||mx>-.01)&&!dup(a,b)){line([a,b],GOLD);segs.push([a,b]);label(U(L),k*1.25,mx,my,nx,ny);}
+      if(sl&&(!p.sym||mx<.01)){const lo=a[1]<b[1]?a:b,hi=lo===a?b:a,sx=Math.sign(hi[0]-lo[0]),an=Math.atan2(hi[1]-lo[1],Math.abs(hi[0]-lo[0])),ra=Math.min(k*1.9,L*.55),q=[];
+        for(let i=0;i<16;i++){const u=an*i/16,v=an*(i+1)/16;q.push([lo[0]+sx*Math.cos(u)*ra,lo[1]+Math.sin(u)*ra],[lo[0]+sx*Math.cos(v)*ra,lo[1]+Math.sin(v)*ra]);}
+        for(let i=0;i<5;i++)q.push([lo[0]+sx*ra*1.3*i/5,lo[1]],[lo[0]+sx*ra*1.3*(i+.55)/5,lo[1]]);line(q,BLUE);
+        const um=an/2,ix=lo[0]+sx*Math.cos(um)*ra,iy=lo[1]+Math.sin(um)*ra;label(deg(an)+'°',k*1.25,ix,iy,sx*Math.cos(um),Math.sin(um),{blue:true,inn:true});}});}
+  pvPlace(labs,segs,pts(p.shape),k);
+  const ex={x0:bb.x0,x1:bb.x1,y0:bb.y0,y1:bb.y1};
+  labs.forEach(l=>{if(l.ld)line(l.ld,l.blue?BLUE:GOLD,.6);l.sp.position.set(l.x,l.y,z);g.add(l.sp);ex.x0=Math.min(ex.x0,l.x-l.w/2);ex.x1=Math.max(ex.x1,l.x+l.w/2);ex.y0=Math.min(ex.y0,l.y-l.h/2);ex.y1=Math.max(ex.y1,l.y+l.h/2);});
+  pvShow.labs=labs;
+  g.position.set(-(ex.x0+ex.x1)/2,-(ex.y0+ex.y1)/2,-t/2);pvG=new THREE.Group();pvG.add(g);pvS.add(pvG);
+  const dist=Math.max((ex.y1-ex.y0)/2,(ex.x1-ex.x0)/2/pvC.aspect)*1.12/Math.tan(pvC.fov*Math.PI/360);
+  pvC.position.set(dist*(full?.1:.22),dist*(full?.05:.1),dist*.98);pvCtl.target.set(0,0,0);pvCtl.update();pvR.render(pvS,pvC);}
 function select(id){sfx('click');if(selId===id){selId=null;showSel();highlight();return;}/* a second click on the same piece clears the choice */
   selId=id;showSel();highlight();if(innerWidth<=900)$('selbox').scrollIntoView({behavior:'smooth',block:'start'});else $('selbox').scrollIntoView({block:'nearest'});tourDone('pick');}
 $('edit').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
@@ -904,6 +961,7 @@ $('parts').addEventListener('mouseover',e=>{const tr=e.target.closest('tr');if(t
 $('parts').addEventListener('mouseleave',()=>{hoverId=null;highlight();});
 $('parts').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)select(tr.dataset.id);});
 $('sel').addEventListener('click',e=>{const b=e.target.closest('.setb');if(b)select(b.dataset.id);});
+$('sel').addEventListener('change',e=>{if(e.target.id!=='fulld')return;state.full=e.target.checked;save();snap();showSel();const n=$('fulld');n&&n.focus({preventScroll:true});});
 $('deco').addEventListener('change',e=>{state.deco=e.target.checked;save();snap();build(true);tourDone('deco');});
 $('mug').addEventListener('change',e=>{state.mug=e.target.checked;save();snap();build(true);goHome();});
 
@@ -924,24 +982,63 @@ const hz=n=>440*Math.pow(2,(n-69)/12);
 /* a music-box / celesta note */
 function bell(bus,t,n,vol,len=1.6){const f=hz(n),g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(bus);
   [[1,1],[2,.32],[3.01,.12],[4.2,.05]].forEach(([m,a])=>{const o=AC.createOscillator(),og=AC.createGain();o.type='sine';o.frequency.value=f*m;og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+len+.05);});}
-function pad(t,n,vol,len){const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(musicBus);
-  const o=AC.createOscillator();o.type='triangle';o.frequency.value=hz(n);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;o.connect(lp).connect(g);o.start(t);o.stop(t+len+.05);}
-function pluck(t,n,vol){const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.value=hz(n);lp.type='lowpass';lp.frequency.value=700;
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+BEAT*1.2);o.connect(lp).connect(g).connect(musicBus);o.start(t);o.stop(t+BEAT*1.3);}
-function jingle(t,vol){/* a tiny sleigh-bell shimmer */const n=AC.createBufferSource(),len=AC.sampleRate*.25,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
-  for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);n.buffer=b;const hp=AC.createBiquadFilter();hp.type='bandpass';hp.frequency.value=7000;hp.Q.value=2;
-  const g=AC.createGain();g.gain.value=vol;n.connect(hp).connect(g).connect(musicBus);n.start(t);}
-/* our own calm winter waltz: 16 bars of 3 beats, chords and a music-box tune */
-const CH=[[48,52,55],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[40,43,47],[41,45,48],[43,47,50],[45,48,52],[41,45,48],[48,52,55],[43,47,50],[41,45,48],[43,47,50],[48,52,55],[48,52,55]];
-const MEL=[[[76,2],[79,1]],[[81,1.5],[79,.5],[76,1]],[[77,2],[81,1]],[[79,2],[74,1]],[[76,1],[79,1],[84,1]],[[83,2],[79,1]],[[81,1],[79,1],[77,1]],[[74,3]],
-  [[72,1],[76,1],[81,1]],[[81,1.5],[79,.5],[77,1]],[[76,1],[79,1],[76,1]],[[74,2],[71,1]],[[72,1],[77,1],[81,1]],[[79,1],[77,1],[74,1]],[[76,1],[74,1],[72,1]],[[72,3]]];
-const BEAT=60/138;
-function scheduleMusic(){if(!musicOn||!AC)return;while(musicNext<AC.currentTime+.6){const bar=musicStep%16,t=musicNext,ch=CH[bar];
-    pluck(t,ch[0]-12,.16);pluck(t+BEAT*1.5,ch[0]-5,.08);/* bouncy bass: root, then the fifth */
-    [1,2].forEach(b=>{ch.forEach((n,j)=>bell(musicBus,t+b*BEAT+j*.012,n+12,.022,.35));});/* short off-beat chords */
-    let o=0;MEL[bar].forEach(([n,d])=>{bell(musicBus,t+o*BEAT,n,.075,Math.max(.6,d*BEAT*1.4));o+=d;});
-    [0,1,2].forEach(b=>jingle(t+b*BEAT,b?.025:.045));/* sleigh bells on every beat */
-    musicNext+=BEAT*3;musicStep++;}}
+/* our own music: four different tunes, each with its own instruments. They follow one another by themselves in a shuffled order */
+const NN={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const note=s=>{const m=/^([A-G])([#b]?)(\d)$/.exec(s);return m?NN[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1):0;};
+const tune=(...bars)=>bars.map(b=>b.split(' ').map(x=>{const [n,d]=x.split(':');return[note(n),+d];}));
+const CHT={'':[0,4,7,12],m:[0,3,7,12],maj7:[0,4,7,11],m7:[0,3,7,10],7:[0,4,7,10]};
+const chords=s=>s.split(' ').map(x=>{const m=/^([A-G][#b]?)(.*)$/.exec(x);return{r:note(m[1]+'3'),t:CHT[m[2]]};});
+const env=(t,vol,at,len)=>{const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+len);g.connect(mOut);return g;};
+const osc=(type,f,t,len,to)=>{const o=AC.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);o.stop(t+len+.05);return o;};
+const lowp=(f,to)=>{const q=AC.createBiquadFilter();q.type='lowpass';q.frequency.value=f;q.connect(to);return q;};
+/* a plucked string: a short burst of noise that keeps circling and getting softer, like a real guitar string */
+let strings={},noiseB=null,mOut=null;
+function guitar(t,n,vol){let b=strings[n];if(!b){const sr=AC.sampleRate,N=Math.max(2,Math.round(sr/hz(n)-.5)),len=Math.floor(sr*1.9);b=AC.createBuffer(1,len,sr);const d=b.getChannelData(0);let p=0;
+    for(let i=0;i<N;i++){p=p*.55+(Math.random()*2-1)*.45;d[i]=p;}for(let i=N;i<len;i++)d[i]=.4985*(d[i-N]+d[i-N-1>=0?i-N-1:0]);
+    let mx=0;for(let i=0;i<len;i++)mx=Math.max(mx,Math.abs(d[i]));for(let i=0;i<len;i++)d[i]*=Math.min(1,(len-i)/(sr*.3))/mx;strings[n]=b;}
+  const s=AC.createBufferSource();s.buffer=b;s.playbackRate.value=hz(n)*(Math.max(2,Math.round(AC.sampleRate/hz(n)-.5))+.5)/AC.sampleRate;/* exactly in tune */const g=AC.createGain();g.gain.value=vol;g.connect(mOut);s.connect(lowp(3200,g));s.start(t);}
+function flute(t,n,vol,len){const g=env(t,vol,.07,len+.25),o=osc('sine',hz(n),t,len+.3,g),o2=osc('triangle',hz(n),t,len+.3,lowp(1500,g));const l=AC.createOscillator(),a=AC.createGain();l.frequency.value=5;a.gain.value=hz(n)*.006;l.connect(a);a.connect(o.frequency);a.connect(o2.frequency);l.start(t+.2);l.stop(t+len+.35);}
+function epiano(t,n,vol,len){const g=env(t,vol,.008,len);const o=osc('sine',hz(n),t,len,g),m=AC.createOscillator(),a=AC.createGain();m.frequency.value=hz(n);a.gain.setValueAtTime(hz(n)*.9,t);a.gain.exponentialRampToValueAtTime(hz(n)*.05,t+.5);m.connect(a).connect(o.frequency);m.start(t);m.stop(t+len+.05);}
+function vibes(t,n,vol,len){const g=env(t,vol,.005,Math.max(1,len*1.6));osc('sine',hz(n),t,Math.max(1,len*1.6),g);osc('sine',hz(n)*4,t,.25,env(t,vol*.18,.003,.25));}
+function pulse(t,n,vol,len){const g=env(t,vol,.01,len*.95+.05);osc('square',hz(n),t,len,lowp(1700,g));}
+function reed(t,n,vol,len){const g=env(t,vol,.03,len+.1),f=lowp(1100,g);osc('sawtooth',hz(n),t,len+.1,f);osc('square',hz(n)*1.003,t,len+.1,f);}
+function bass(t,n,vol,len){const g=env(t,vol,.012,len);osc('triangle',hz(n),t,len,lowp(500,g));osc('sine',hz(n),t,len,g);}
+function kick(t,vol){const g=env(t,vol,.004,.22),o=osc('sine',110,t,.25,g);o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);}
+function brush(t,vol,len,f){if(!noiseB){noiseB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const s=AC.createBufferSource();s.buffer=noiseB;const q=AC.createBiquadFilter();q.type='bandpass';q.frequency.value=f;q.Q.value=.8;s.connect(q).connect(env(t,vol,.006,len));s.start(t,Math.random()*.5);s.stop(t+len+.05);}
+const TRACKS=[
+ {bpm:88,sw:.5,gain:.9,ch:chords('D A Bm G D A G A G A F#m Bm G A D D'),
+  mel:tune('F#5:1.5 E5:.5 D5:2','E5:1.5 D5:.5 C#5:2','D5:1 F#5:1 B4:2','B4:1 D5:1 G5:2','F#5:1.5 E5:.5 D5:1 A4:1','C#5:1 E5:1 A4:2','B4:1 D5:1 G4:2','A4:1 C#5:1 E5:2',
+   'G5:1.5 F#5:.5 D5:2','E5:1 A5:1 E5:2','F#5:1.5 C#5:.5 A4:2','D5:1 F#5:1 B5:2','B5:1 G5:1 D5:2','A5:1 E5:1 C#5:2','D5:4','R:4'),
+  back(c,at,pass,bar){[0,2,3,1,2,3,1,2].forEach((j,i)=>guitar(at(i/2),c.r+c.t[j],i?.2:.3));bass(at(0),c.r-12,.12,1.2);},
+  lead:(t,n,d,p)=>p%2?guitar(t,n,.42):flute(t,n,.1,d)},
+ {bpm:76,sw:.6,gain:1.25,ch:chords('Fmaj7 Am7 Dm7 Bbmaj7 Gm7 C7 Fmaj7 C7 Bbmaj7 Am7 Gm7 Fmaj7 Bbmaj7 Am7 Gm7 C7'),
+  mel:tune('A4:1.5 C5:.5 E5:2','R:1 G5:.5 E5:.5 C5:2','D5:1.5 F5:.5 A5:2','R:1 F5:1 D5:2','Bb4:1 D5:1 F5:1 G5:1','E5:2 D5:1 C5:1','A4:3 R:1','R:4',
+   'D5:1 F5:1 A5:2','G5:1.5 E5:.5 C5:2','Bb4:1 D5:1 F5:2','E5:1 C5:1 A4:2','D5:1 F5:1 A5:1 F5:1','E5:1 G5:1 E5:2','D5:1 F5:.5 D5:.5 Bb4:2','C5:4'),
+  back(c,at){c.t.forEach((x,j)=>{epiano(at(0)+j*.018,c.r+x,.055,2.2);epiano(at(2.5)+j*.01,c.r+x,.035,1);});bass(at(0),c.r-12,.2,1);bass(at(2.5),c.r-5,.13,.7);
+   kick(at(0),.3);kick(at(2.5),.2);brush(at(1),.1,.16,1900);brush(at(3),.1,.16,1900);[.5,1.5,2,3.5].forEach(b=>brush(at(b),.022,.06,7500));},
+  lead:(t,n,d,p)=>p%2?flute(t,n,.075,d):vibes(t,n,.12,d)},
+ {bpm:116,sw:.5,gain:1.4,ch:chords('G Em C D G Em C D C D Bm Em C D G G'),
+  mel:tune('B4:.5 D5:.5 G5:1 D5:1 B4:1','G4:.5 B4:.5 E5:1 B4:2','C5:.5 E5:.5 G5:1 E5:1 C5:1','A4:.5 D5:.5 F#5:1 A5:2','G5:1 D5:.5 B4:.5 D5:2','E5:1 B4:.5 G4:.5 B4:2','C5:.5 D5:.5 E5:1 G5:1 E5:1','D5:3 R:1',
+   'E5:1 G5:1 C6:1 G5:1','F#5:1 A5:1 D5:2','D5:1 F#5:1 B5:1 F#5:1','E5:1 G5:1 B4:2','C5:.5 E5:.5 G5:1 E5:2','D5:.5 F#5:.5 A5:1 F#5:2','G5:1 D5:1 B4:1 D5:1','G5:3 R:1'),
+  back(c,at){[0,1,2,3].forEach(b=>bass(at(b),c.r-12+(b%2?7:0),.15,.38));[0,1,2,1,3,1,2,1].forEach((j,i)=>pulse(at(i/2),c.r+12+c.t[j],.018,.16));kick(at(0),.2);kick(at(2),.2);[1,3].forEach(b=>brush(at(b),.06,.09,3000));},
+  lead:(t,n,d,p)=>p%2?vibes(t,n,.11,d):pulse(t,n,.06,d*.5)},
+ {bpm:132,sw:.64,gain:1.02,ch:chords('Am Fmaj7 Dm7 E7 Am Fmaj7 G7 Cmaj7 Fmaj7 G7 Em7 Am7 Dm7 G7 Cmaj7 E7'),
+  mel:tune('E5:1 C5:.5 A4:.5 R:1 C5:1','A5:1 F5:.5 C5:.5 R:2','D5:1 F5:.5 A5:.5 F5:1 D5:1','E5:1 G#4:.5 B4:.5 R:2','A4:.5 C5:.5 E5:1 A5:1 E5:1','F5:1 C5:.5 A4:.5 R:2','B4:1 D5:.5 G5:.5 F5:1 D5:1','E5:3 R:1',
+   'A5:1 F5:1 C5:1 F5:1','G5:1.5 D5:.5 B4:2','E5:1 G5:.5 E5:.5 B4:2','C5:1 E5:1 A4:2','D5:.5 F5:.5 A5:1 F5:2','B4:.5 D5:.5 G5:1 D5:2','E5:1 G5:1 C5:2','B4:1 D5:1 G#4:2'),
+  back(c,at){[0,1,2,3].forEach((j,b)=>bass(at(b),c.r-12+c.t[[0,1,2,1][j]],.2,.4));[1,3].forEach(b=>c.t.slice(1).forEach((x,j)=>guitar(at(b)+j*.006,c.r+x,.1)));
+   [0,1,1.5,2,3,3.5].forEach(b=>brush(at(b),b%1?.025:.04,.07,6500));brush(at(1),.03,.2,2200);brush(at(3),.03,.2,2200);},
+  lead:(t,n,d,p)=>p%2?epiano(t,n,.13,Math.max(.5,d)):reed(t,n,.045,d*.42)}];
+let order=[],track=null;
+const barLen=k=>240/k.bpm;
+/* one bar of a tune; "sw" is how late the off-beat comes: .5 is even, more is a swing */
+function playBar(k,step,t){mOut=AC.createGain();mOut.gain.value=k.gain;mOut.connect(musicBus);/* all tunes equally loud */
+  const bt=60/k.bpm,bar=step%16,pass=Math.floor(step/16),at=b=>{const w=Math.floor(b+1e-6),r=b-w;return t+(w+(r>.01?(r<=.5?r*2*k.sw:k.sw+(r-.5)*2*(1-k.sw)):0))*bt;};
+  k.back(k.ch[bar],at,pass,bar);let o=0;k.mel[bar].forEach(([n,d])=>{if(n>0)k.lead(at(o),n,d*bt,pass);o+=d;});}
+function nextTrack(){if(!order.length){order=TRACKS.map((_,i)=>i).sort(()=>Math.random()-.5);if(TRACKS[order[0]]===track)order.push(order.shift());}/* never the same tune twice in a row */
+  track=TRACKS[order.shift()];musicStep=0;}
+function scheduleMusic(){if(!musicOn||!AC)return;if(musicNext<AC.currentTime-1)musicNext=AC.currentTime+.1;while(musicNext<AC.currentTime+1.5){if(!track||musicStep>=32){const first=!track;nextTrack();if(!first)musicNext+=1.6;}
+    playBar(track,musicStep,musicNext);musicNext+=barLen(track);musicStep++;}}
 function musicStart(){if(!state.vol.mu||!state.vol.m||musicOn||!audio())return;AC.resume();musicOn=true;musicNext=AC.currentTime+.15;
   musicBus.gain.cancelScheduledValues(AC.currentTime);musicBus.gain.setTargetAtTime(vk(state.vol.mu)*1.1,AC.currentTime,.8);scheduleMusic();clearInterval(musicTimer);musicTimer=setInterval(scheduleMusic,150);}
 function musicStop(){if(!musicOn)return;musicOn=false;clearInterval(musicTimer);musicBus.gain.setTargetAtTime(0,AC.currentTime,.3);}
@@ -1005,7 +1102,7 @@ function pdfBlob(pages){const enc=new TextEncoder(),chunks=[],offs=[],body=[],ki
   push(`trailer\n<< /Size ${n+1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
   return new Blob(chunks,{type:'application/pdf'});}
 /* which stencils to print: one per different piece; a plain back wall uses the front's stencil */
-function stencilList(){let L2=P.map(p=>({p,name:p.name,count:p.count,notes:[]}));
+function stencilList(){let L2=P.map(p=>({p,name:p.name,count:p.count,notes:p.note?[T(p.note)]:[]}));
   if(cur.type==='house'){const fr=L2.find(x=>x.p.id==='front'),bk=L2.find(x=>x.p.id==='back');
     if(fr&&bk){const hs=s=>JSON.stringify(s.holes.map(h=>h.getPoints(8).map(v=>[v.x.toFixed(2),v.y.toFixed(2)])));
       if(!plans.front.door&&hs(fr.p.shape)===hs(bk.p.shape)){fr.count=2;fr.name=fr.p.name+' + '+bk.p.name;L2=L2.filter(x=>x!==bk);}
@@ -1162,7 +1259,7 @@ function route(keepCam){
   if(keepCam!==true){scrollTo(0,0);document.querySelector('aside').scrollTop=0;}
 }
 addEventListener('hashchange',()=>route());
-const start=d=>{if(d&&typeof d==='object'){['deco','mug','walls','sizes'].forEach(k=>{if(d[k]!==undefined)state[k]=d[k];});if(d.lang&&LANGS[d.lang]&&d.lang!==LANG){setLangData(d.lang);staticTexts();}}
+const start=d=>{if(d&&typeof d==='object'){['deco','mug','full','walls','sizes'].forEach(k=>{if(d[k]!==undefined)state[k]=d[k];});if(d.lang&&LANGS[d.lang]&&d.lang!==LANG){setLangData(d.lang);staticTexts();}}
   if(d&&d.view&&MODELS.some(m=>m.id===d.view)){if(location.hash!=='#'+d.view)location.hash=d.view;else route();}
   else{/* a fresh page load always opens on the main menu */if(location.hash)history.replaceState(null,'',location.pathname+location.search);route();}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
