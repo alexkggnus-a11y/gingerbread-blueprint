@@ -9,4 +9,4 @@ export default async req => {
     return new Response('{"error":"server"}', { status: 500, headers: { 'content-type': 'application/json' } });
   }
 };
-export const config = { path: '/api/reviews', rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+export const config = { path: '/api/reviews', rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
