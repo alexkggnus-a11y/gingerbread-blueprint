@@ -10,18 +10,19 @@ async function isAdmin(req, password) {
   if (!given || !password || password.length < 10) return false; /* no password set: nobody is the administrator */
   const hash = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
   let sent = given; try { sent = decodeURIComponent(given); } catch { /* not encoded */ }
-  const [a, b] = await Promise.all([hash(sent), hash(password)]);
+  const [a, b] = await Promise.all([hash(sent.trim()), hash(password)]);
   let diff = 0; for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
 }
 
 export async function handle(req, store, password) {
+  password = (password || '').trim();
   const admin = await isAdmin(req, password);
   if (req.method === 'GET') {
     const { blobs } = await store.list({ prefix: 'r/' });
     const keys = blobs.map(b => b.key).sort().reverse().slice(0, MAX_SHOWN);
     const items = (await Promise.all(keys.map(k => store.get(k, { type: 'json' }).catch(() => null)))).filter(Boolean);
-    return json({ items, admin });
+    return json({ items, admin, ready: password.length >= 10 }); /* ready: a long enough password is set on the server */
   }
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json({ error: 'too long' }, 413);
@@ -31,7 +32,7 @@ export async function handle(req, store, password) {
   if (req.method === 'POST') {
     if (body.website) return json({ ok: true }); /* a field people cannot see: only robots fill it in */
     const text = clean(body.text, MAX_TEXT);
-    if (text.length < 3) return json({ error: 'empty' }, 400);
+    if (!text) return json({ error: 'empty' }, 400);
     if ((await store.list({ prefix: 'r/' })).blobs.length >= MAX_STORED) return json({ error: 'full' }, 503);
     const time = new Date().toISOString();
     const id = time.replace(/\D/g, '').slice(0, 14) + '-' + [...crypto.getRandomValues(new Uint8Array(8))].map(n => (n % 36).toString(36)).join('');
