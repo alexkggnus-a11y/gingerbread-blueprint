@@ -179,6 +179,32 @@ tbody tr:hover,tbody tr.on{background:#2a3560}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
 .fullsw{margin:4px 0 10px}
 .rsk{display:block;width:100%;max-width:300px;margin:0 auto 8px}
+.fbopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;background:#2c3561;color:#fff;font:600 17px Fredoka,sans-serif}
+.fbopen:hover{background:#3a4678}
+.fbopen:focus-visible,#fb :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fbopen[hidden]{display:none}
+aside .fbopen{width:100%;justify-content:center}
+#fb{box-sizing:border-box;width:min(560px,94vw);max-height:88vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px}
+#fb::backdrop{background:rgba(4,7,18,.75)}
+#fb .fbh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#fb h2{margin:0}
+#fb button{font:inherit;font-weight:800;color:#fff;background:#2c3561;border:0;border-radius:10px;min-height:40px;padding:0 16px;cursor:pointer}
+#fb #fbsend{background:var(--red);min-height:46px;padding:0 24px}
+#fb button:disabled{opacity:.5;cursor:default}
+#fb label{display:block;font-weight:700;margin-bottom:6px}
+#fb textarea,#fb input[type=password]{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0e1530;border:1px solid #56639a;border-radius:10px;padding:10px 12px}
+#fb textarea{min-height:104px;resize:vertical}
+#fb .fbs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+#fb #fbmsg{margin:0;font-weight:700}
+#fblist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+#fblist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#fblist p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#fblist small{display:block;color:var(--mute);margin-top:6px}
+#fblist .ok{color:#7fdca4;font-weight:800;margin-bottom:6px}
+#fblist .adm{display:flex;align-items:center;gap:14px;margin-top:10px}
+#fblist .adm label{display:flex;align-items:center;gap:8px;margin:0;min-height:40px;cursor:pointer}
+#fblist .adm input{width:20px;height:20px;accent-color:#3cc47c}
+#fb .hp{position:absolute;left:-9999px}
 .optl{display:block;color:var(--mute);font-weight:500}
 </style>
 <style>.boot #menu{visibility:hidden}</style>
@@ -197,6 +223,7 @@ document.documentElement.classList.add('boot');setTimeout(()=>document.documentE
   <section class="box how"><h2 data-i="how">How it works</h2>
     <ol><li data-i="how1">Pick a model below.</li><li data-i="how2">Use the mouse to look around your house.</li><li data-i="how3">Point at a piece to see its size. Click a wall to edit it.</li></ol>
     <button class="tourbtn" id="tourbtn" type="button"><span aria-hidden="true">🎓</span><span data-i="tour">Take the tour</span></button>
+    <button class="fbopen" type="button" hidden><span aria-hidden="true">💬</span><span data-i="fbBtn">Reviews</span></button>
   </section>
   <section class="box" id="soundbox" style="max-width:560px">
     <h2 data-i="sound">Sound</h2>
@@ -209,7 +236,7 @@ document.documentElement.classList.add('boot');setTimeout(()=>document.documentE
   <h2 data-i="gSpecial">Special shapes</h2>
   <div class="grid" id="g-special"><a class="card" href="#aframe"><b>Triangle</b><span>The roof goes all the way to the ground: only 4 pieces.</span><small>20 × 22 × 19 cm</small></a><a class="card" href="#chapel"><b>Chapel with a tower</b><span>A house with a little tower and spire at the back.</span><small>16 × 20 × 21 cm</small></a></div>
   <h2 data-i="gOther">Not just houses</h2>
-  <div class="grid" id="g-other"><a class="card" href="#tree"><b>Christmas tree</b><span>A flat tree with a stand at the back. You can change its size.</span><small>16 × 24 cm</small></a><a class="card" href="#sled"><b>Sled</b><span>Two runners, a seat and a backrest.</span><small>20 × 10 × 8.8 cm</small></a><a class="card" href="#well"><b>Well</b><span>Four walls, two posts and a roof.</span><small>12 × 12 × 17 cm</small></a><a class="card" href="#man"><b>Gingerbread man</b><span>Stands on a support.</span><small>15 × 16 cm</small></a></div>
+  <div class="grid" id="g-other"><a class="card" href="#tree"><b>Christmas tree</b><span>A flat tree with a stand at the back. You can change its size.</span><small>16 × 24 cm</small></a><a class="card" href="#sled"><b>Sled</b><span>Two runners, a seat and a backrest.</span><small>20 × 10 × 9 cm</small></a><a class="card" href="#well"><b>Well</b><span>Four walls, two posts and a roof.</span><small>12 × 12 × 17 cm</small></a><a class="card" href="#man"><b>Gingerbread man</b><span>Stands on a support.</span><small>15 × 16 cm</small></a></div>
 </section>
 
 <section id="view" class="wrap" hidden>
@@ -255,9 +282,19 @@ document.documentElement.classList.add('boot');setTimeout(()=>document.documentE
         <button class="dl" id="dl" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="dl"></span></button>
         <p class="note" data-i="dlHint"></p>
       </section>
+      <button class="fbopen" type="button" hidden><span aria-hidden="true">💬</span><span data-i="fbBtn"></span></button>
     </aside>
   </main>
 </section>
+
+<dialog id="fb" aria-labelledby="fbtitle">
+  <div class="fbh"><h2 id="fbtitle" data-i="fbBtn"></h2><button type="button" id="fbclose" data-i="fbClose"></button></div>
+  <form id="fbform"><label for="fbtext" data-i="fbAsk"></label><textarea id="fbtext" maxlength="1000" required></textarea>
+    <input class="hp" id="fbweb" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="note" data-i="fbNote"></p>
+    <div class="fbs"><button id="fbsend" type="submit" data-i="fbSend"></button><p id="fbmsg" role="status"></p></div></form>
+  <form id="fbadm" hidden><label for="fbpw">Пароль администратора / Admin password</label><input id="fbpw" type="password" autocomplete="current-password"><div class="fbs"><button type="submit">OK</button></div></form>
+  <ul id="fblist"></ul>
+</dialog>
 
 <div id="tour" hidden><div class="spot"></div><div class="tb" role="dialog" aria-live="polite"><span class="ar"></span><p id="tourtxt"></p><div class="row"><span id="tourn"></span><button id="tourok" type="button">OK</button></div></div></div>
 
@@ -318,6 +355,8 @@ const f=n=>(Math.round(n*10)/10).toLocaleString(LANG);
 const deg=r=>Math.round(r*180/Math.PI);
 /* cut sizes are kept to whole or half centimetres: easy to measure with a ruler */
 const r5=v=>Math.max(.5,Math.round(v*2)/2),up5=v=>Math.ceil(v*2-1e-6)/2,dn5=v=>Math.floor(v*2+1e-6)/2;
+/* a slanted length follows from the other sizes and is only a check: shown to the nearest half cm, with ≈ when it is not exact */
+const fa=v=>(Math.abs(v-r5(v))>.04?'≈ ':'')+f(r5(v));
 const DEF={front:{door:'rect',ds:'m',win:0,ws:'square',gw:false},back:{door:'none',ds:'m',win:0,ws:'square',gw:false},side:{win:1,ws:'square'},roof:{win:0,ws:'square'}};
 let state={view:null,full:false,deco:false,mug:false,vol:{m:70,mu:55,s:70},walls:JSON.parse(JSON.stringify(DEF)),sizes:{}};
 try{const s=JSON.parse(localStorage.getItem('gb-v5')||'null');if(s)state=Object.assign(state,s);}catch(e){}
@@ -327,6 +366,36 @@ try{if(!localStorage.getItem('gb-door-rect')){Object.values(state.walls).forEach
 let found=[];try{found=JSON.parse(localStorage.getItem('gb-eggs')||'[]');}catch(e){}
 const save=()=>{try{localStorage.setItem('gb-v5',JSON.stringify({deco:state.deco,full:!!state.full,vol:{m:state.vol.m,s:state.vol.s},walls:state.walls,sizes:state.sizes}));localStorage.setItem('gb-lang',LANG);localStorage.setItem('gb-eggs',JSON.stringify(found));}catch(e){}};
 const snap=()=>window.claude?.hot?.snapshot?.(()=>Object.assign({lang:LANG},state));
+
+/* ---------- reviews: everyone reads and writes, the administrator (page address with ?admin) marks them as solved ---------- */
+let fbHouse=()=>({});
+if(!/claude/.test(location.hostname)&&window.GB_L){
+  const API='/api/reviews',box=$('fb'),list=$('fblist'),msg=$('fbmsg'),wantAdm=new URLSearchParams(location.search).has('admin');
+  let pw='',adm=false,items=[];try{pw=sessionStorage.getItem('gb-adm')||'';}catch(e){}
+  const call=async(method,body)=>{const h={};if(body)h['content-type']='application/json';if(pw&&wantAdm)h['x-admin']=encodeURIComponent(pw);
+    const r=await fetch(API,{method,headers:h,body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();};
+  const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};/* visitors' words are only ever shown as plain text */
+  const fail=()=>{msg.textContent=T('fbErr');};
+  const draw=()=>{list.textContent='';if(!items.length){list.append(el('li',T('fbNone')));return;}
+    items.forEach(it=>{const li=el('li');if(it.done)li.append(el('p','✓ '+T('fbDone'),'ok'));li.append(el('p',it.text));
+      const mod=MODELS.some(m=>m.id===it.model)?T('m_'+it.model)+(it.size?' '+it.size+' '+UNIT:''):'';
+      li.append(el('small',[new Date(it.time).toLocaleDateString(LANG),mod].filter(Boolean).join(' · ')));
+      if(adm){const d=el('div','','adm'),lb=el('label'),c=el('input'),del=el('button','Удалить / Delete');c.type='checkbox';c.checked=it.done;lb.append(c,T('fbDone'));del.type='button';
+        c.onchange=async()=>{c.disabled=true;try{it.done=(await call('PATCH',{id:it.id,done:c.checked})).item.done;msg.textContent='';}catch(e){fail();}draw();};
+        del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure='1';del.textContent='Точно? / Sure?';return;}del.disabled=true;try{await call('DELETE',{id:it.id});items=items.filter(x=>x!==it);}catch(e){fail();}draw();};
+        d.append(lb,del);li.append(d);}
+      list.append(li);});};
+  const load=async()=>{try{const r=await call('GET');items=r.items;adm=!!r.admin;draw();}catch(e){fail();}$('fbadm').hidden=!wantAdm||adm;};
+  const open=()=>{msg.textContent='';if(!box.open)box.showModal();load();};
+  document.querySelectorAll('.fbopen').forEach(b=>{b.hidden=false;b.addEventListener('click',open);});
+  $('fbclose').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close();});
+  box.addEventListener('keydown',e=>e.stopPropagation());
+  $('fbform').addEventListener('submit',async e=>{e.preventDefault();const text=$('fbtext').value.trim();if(!text)return;$('fbsend').disabled=true;msg.textContent='';
+    try{const r=await call('POST',Object.assign({text,website:$('fbweb').value},fbHouse()));if(r.item)items.unshift(r.item);$('fbtext').value='';msg.textContent=T('fbOk');draw();}catch(e){fail();}
+    $('fbsend').disabled=false;});
+  $('fbadm').addEventListener('submit',async e=>{e.preventDefault();pw=$('fbpw').value;$('fbpw').value='';msg.textContent='';await load();if(adm){try{sessionStorage.setItem('gb-adm',pw);}catch(e){}}else{pw='';fail();}});
+  if(wantAdm)open();
+}
 
 if(!window.THREE||!THREE.OrbitControls||!window.GB_L){
   const msg=window.GB_L?T('loadFail'):'Не удалось загрузить программу. Обновите страницу. / Could not load. Please reload.';
@@ -348,7 +417,7 @@ function doorPath(s,style,dw,dh){const r=dw/2;s.lineTo(-r,0);
   else{s.lineTo(-r,dh-r);s.absarc(0,dh-r,r,Math.PI,0,true);}
   s.lineTo(r,0);}
 function winHoles(st,x,y,w,h){
-  if(st==='round')return[circ(x,y,w*.55)];
+  if(st==='round')return[circ(x,y,w/2)];
   if(st==='arch'){const p=new THREE.Path();p.moveTo(x-w/2,y-h/2);p.lineTo(x+w/2,y-h/2);p.lineTo(x+w/2,y+h/2-w/2);p.absarc(x,y+h/2-w/2,w/2,0,Math.PI,false);p.lineTo(x-w/2,y-h/2);return[p];}
   return[hole(x,y,w,h)];
 }
@@ -358,32 +427,45 @@ function doorDims(m,st,sz){
   let dw=r5(Math.min(dh*(st==='round'?.85:st==='gothic'?.55:.58),W*.42));
   if(af)dw=dn5(Math.min(dw,W*(1-dh/R)*.8));
   /* keep the space beside the door a whole or half cm, so it is easy to mark out */
-  {const lo=W-Math.ceil(W-dw-1e-9),hi=W-Math.floor(W-dw+1e-9);dw=(!af&&hi-dw<=dw-lo&&hi<=W*.45)?hi:lo;if(dw<1)dw=r5(Math.min(dh*.58,W*.42));}
+  {const lo=W-Math.ceil(W-dw-1e-9),hi=W-Math.floor(W-dw+1e-9);dw=(!af&&hi-dw<=dw-lo&&hi<=W*.45)?hi:lo;if(dw<1)dw=W%1?(1.5<=(af?W*(1-dh/R):W*.42)?1.5:.5):1;}
   return{dw,dh};
 }
+/* n windows in a row on a wall `len` long, `pitch` apart: the windows, the gaps between them and the space at both ends all come out in whole or half cm.
+   Where that cannot work with the window as it is (one window of 3.5 on a wall of 18), the window itself becomes half a cm wider or narrower */
+function rowFit(len,n,w0,pitch,gap){
+  if(!n)return{w:w0,xs:[]};let best=null;
+  for(const w of[w0,w0+.5,w0-.5]){if(w<.5)continue;const g0=n>1?r5(pitch-w):0;
+    for(const dg of n>1?[0,.5,-.5,1,-1]:[0]){const g=g0+dg,s=(len-n*w-(n-1)*g)/2;if(s<.5||(n>1&&g<.5)||Math.abs(s*2-Math.round(s*2))>1e-6)continue;
+      const c=(w===w0?0:w>w0?.6:.7)+Math.abs(dg)*.5+Math.abs(s-(len-(n-1)*pitch-w)/2)*.5+(s<gap*.8||(n>1&&g<gap*.8)?5:0);
+      if(!best||c<best.c-1e-9)best={c,w,xs:[...Array(n)].map((_,i)=>-len/2+s+w/2+i*(w+g))};}}
+  return best||{w:w0,xs:[...Array(n)].map((_,i)=>(i-(n-1)/2)*pitch)};}
 function wallPlan(m,c,gable){
   if(!WINS[c.ws])c={...c,ws:'square'};
   const {W,D,H,R,t}=m,af=H<=0,gap=Math.max(t*1.5,W*.05);
-  const ws=r5(af?Math.min(W*.14,R*.14):Math.min(H*.3,W*.2,D*.2)),wh=r5(ws*1.25),wy=af?R*.62:H*.55;
+  const rd=c.ws==='round',b0=r5(af?Math.min(W*.14,R*.14):Math.min(H*.3,W*.2,D*.2)),ws=rd?r5(b0*1.1):b0,h0=rd?ws:r5(b0*1.25);
+  const place=w=>{const wh=rd?w:Math.max(h0,w),sill=r5((af?R*.62:H*.55)-wh/2);return{ws:w,wh,wy:sill+wh/2};};/* the height above the ground is a whole or half cm too */
+  const wy=place(ws).wy,wh=h0;
   if(gable){
     const door=c.door!=='none'?doorDims(m,c.door,c.ds):null;let max,xs=null;
     if(af){max=!door||wy-wh/2>door.dh+gap*.4?1:0;xs=[0];}
-    else if(door){const inner=door.dw/2+gap,outer=W/2-t-gap,cx=(inner+outer)/2;max=outer-inner>=ws*1.1?2:0;xs=[cx,-cx];}
-    else max=W/4-ws*.55>gap?2:1;
-    const n=Math.min(c.win,max);if(!xs)xs=n===1?[0]:[-W/4,W/4];
+    else if(door){const inner=door.dw/2+gap,outer=W/2-t-gap,cx=(inner+outer)/2;max=outer-inner>=b0*1.1?2:0;const x=W/2-r5(W/2-cx-ws/2)-ws/2;xs=[x,-x];}
+    else max=W/4-b0*.55>gap?2:1;
+    const n=Math.min(c.win,max);let w=ws;if(!xs){const q=rowFit(W,n,ws,W/2,gap);w=q.w;xs=q.xs;}
     const gwOk=!af&&R>=3,gr=Math.max(.5,Math.round(Math.min(R*.17,W*.08)*2)/2);/* a whole-cm diameter */
-    return{door,dst:c.door,ws,wh,wy,xs:xs.slice(0,n),n,max,wst:c.ws,gwOk,gw:gwOk&&c.gw,gy:H+R*.4,gr};
+    return{door,dst:c.door,...place(w),xs:xs.slice(0,n),n,max,wst:c.ws,gwOk,gw:gwOk&&c.gw,gy:H+R-r5(R*.6-gr)-gr,gr};
   }
-  const Ls=dn5(D-2*t),max=af?0:Math.max(0,Math.min(4,Math.floor((Ls-gap)/(ws*1.1+gap)))),n=Math.min(c.win,max);
-  return{ws,wh,wy,Ls,n,max,wst:c.ws,xs:[...Array(n)].map((_,i)=>(i+1)*Ls/(n+1)-Ls/2)};
+  const Ls=dn5(D-2*t),max=af?0:Math.max(0,Math.min(4,Math.floor((Ls-gap)/(b0*1.1+gap)))),n=Math.min(c.win,max),q=rowFit(Ls,n,ws,Ls/(n+1),gap);
+  return{...place(q.w),Ls,n,max,wst:c.ws,xs:q.xs};
 }
 /* roof windows: the same on both slopes, kept off the overhang and clear of the chimney */
 function roofPlan(m,c){
   if(!WINS[c.ws])c={...c,ws:'square'};
   const {W,D,H,R,t}=m,oo=H>0?m.o:0,L=m.L,band=L-oo,gap=Math.max(t*1.5,D*.04);
-  const ws=Math.min(band*.28,D*.18),wh=ws*1.25,wy=oo+band*.5,Lr=D-2*t,cc=m.chim?m.chim.c+2*gap:0,Lw=Lr-cc;
-  const max=Math.max(0,Math.min(4,Math.floor((Lw-gap)/(ws*1.1+gap)))),n=Math.min(c.win,max);
-  const xs=[...Array(n)].map((_,i)=>-Lr/2+(i+1)*Lw/(n+1));
+  const rd=c.ws==='round',b0=r5(Math.min(band*.28,D*.18)),w0=rd?r5(b0*1.1):b0,Lr=D-2*t,cc=m.chim?m.chim.c+2*gap:0,Lw=Lr-cc;
+  const max=Math.max(0,Math.min(4,Math.floor((Lw-gap)/(b0*1.1+gap)))),n=Math.min(c.win,max),pitch=Lw/(n+1);
+  let ws=w0,xs;if(!cc){const q=rowFit(D,n,w0,pitch,gap);ws=q.w;xs=q.xs;}
+  else{const s=r5(t+pitch-ws/2),g=r5(pitch-ws);xs=[...Array(n)].map((_,i)=>-D/2+s+ws/2+i*(ws+g));}
+  const wh=rd?ws:Math.max(r5(b0*1.25),ws),wy=oo+r5(band*.5-wh/2)+wh/2;
   const cz=m.chim?(n?-(Lr/2-gap-m.chim.c/2):-D/6):0;
   return{ws,wh,wy,n,max,wst:c.ws,xs,cz,L};
 }
@@ -395,14 +477,15 @@ function gableShape(m,p){
   if(p.gw)s.holes.push(circ(0,p.gy,p.gr));
   return s;
 }
-const winTxt=p=>p.n?[['windows',`${p.n} × ${T(WINS[p.wst]).toLowerCase()} ${f(p.ws)} × ${f(p.wh)}`]]:[];
+const winSize=p=>p.wst==='round'?`⌀ ${f(p.ws)}`:`${f(p.ws)} × ${f(p.wh)}`;
+const winTxt=p=>p.n?[['windows',`${p.n} × ${T(WINS[p.wst]).toLowerCase()} ${winSize(p)}`]]:[];
 
 const presetVal=(b,q,f)=>b[q]<=0?b[q]:Math.round(b[q]*f*2)/2;
 /* the base a model returns to: its own sizes, scaled by the chosen preset */
 function baseOf(id){const b=MODELS.find(x=>x.id===id),s=state.sizes[id]||{},k=s.f||1,m=Object.assign({},b);
   if(b.type==='house')['W','D','H','R'].forEach(q=>{if(b[q]>0)m[q]=presetVal(b,q,k);});return m;}
 function eff(b){const s=state.sizes[b.id]||{},m=baseOf(b.id);
-  Object.keys(s).forEach(k=>{if(k!=='f'&&k!=='ch')m[k]=s[k];});if('ch' in s)m.ch=s.ch;
+  Object.keys(s).forEach(k=>{if(k!=='f'&&k!=='ch')m[k]=r5(s[k]);});if('ch' in s)m.ch=s.ch;
   if(m.type==='house'&&b.W)m.o=r5(Math.min(4,Math.max(.5,b.o*m.W/b.W)));
   if(m.type==='house'){if(b.H<=0)m.H=0;if(m.ch){const k=(state.sizes[b.id]||{}).f||1,tn=m.R/(m.W/2),c=Math.min(m.W*.3,Math.max(2*m.t+1.2,b.W*.15)*k),up=Math.min(4,Math.max(1.2,b.R*.35))*k;/* sized by the house size you picked, not by single typed walls */m.chim={c:r5(c),h:up5(r5(c)*tn+up)};}if(m.tower)m.tw={s:r5(Math.max(3,m.W*.42)),h:r5((m.H+m.R)*1.25),r:m.R};
     m.ob=m.tw?0:m.o;/* at the back the chapel roof ends level with the wall, so the tower stands right against it */
@@ -410,7 +493,7 @@ function eff(b){const s=state.sizes[b.id]||{},m=baseOf(b.id);
   return m;}
 
 /* window measurements for the detailed view: its size, how high it sits, how far from the edge and from the next one */
-function winMarks(p,xs,x0){if(!p.n)return[];const x=xs[0]<xs[xs.length-1]?xs:[...xs].reverse(),rd=p.wst==='round',w=rd?p.ws*1.1:p.ws,h=rd?w:p.wh,y=p.wy,a=x[0]-w/2,out=[[[a,y+h/2],[a+w,y+h/2],[0,.5],f(w)],[[a,0],[a,y-h/2],[0,0],f(y-h/2)]];
+function winMarks(p,xs,x0){if(!p.n)return[];const x=xs[0]<xs[xs.length-1]?xs:[...xs].reverse(),rd=p.wst==='round',w=p.ws,h=p.wh,y=p.wy,a=x[0]-w/2,out=[[[a,y+h/2],[a+w,y+h/2],[0,.5],f(w)],[[a,0],[a,y-h/2],[0,0],f(y-h/2)]];
   if(!rd)out.push([[a+w,y-h/2],[a+w,y+h/2],[.4,0],f(h)]);
   if(x0!==undefined&&a-x0>.05)out.push([[x0,y],[a,y],[0,0],f(a-x0)]);
   if(x.length>1)out.push([[a+w,y-h/2],[x[1]-w/2,y-h/2],[0,-.5],f(x[1]-x[0]-w)]);return out;}
@@ -422,31 +505,31 @@ function makeParts(m){
     plans={front:wallPlan(m,W2.front,true),back:wallPlan(m,Object.assign({},W2.back,{door:'none'},m.tw?{win:0,gw:false}:{}),true),side:wallPlan(m,W2.side,false),roof:roofPlan(m,W2.roof||DEF.roof)};
     const base=H>0?[['width',W],['wallH',H],['ridgeH',H+R],['slope',deg(a)+'°']]:[['base',W],['height',R],['angle',deg(a)+'°']];
     ['front','back'].forEach(k=>{const p=plans[k];
-      P.push(part(k,T(k),1,gableShape(m,p),[...base,...(p.door?[['door',`${T(DOORS[p.dst]).toLowerCase()} ${f(p.door.dw)} × ${f(p.door.dh)}`],['doorSide',(W-p.door.dw)/2]]:[]),...winTxt(p),...(p.gw?[['gableWin',`⌀ ${f(p.gr*2)} ${UNIT}`]]:[]),['slant',Math.hypot(W/2,R)]],{hw:H,edit:true,sym:true,outline:H>0?[[W/2,H],[0,H+R],[-W/2,H]]:[[W/2,0],[0,R],[-W/2,0]],more:[...winMarks(p,p.xs,H>0?-W/2:undefined),...(p.gw?[[[-p.gr,p.gy],[p.gr,p.gy],[0,0],'⌀ '+f(p.gr*2)],[[0,H+R],[0,p.gy+p.gr],[0,0],f(H+R-p.gy-p.gr)]]:[])],door:p.door}));});
+      P.push(part(k,T(k),1,gableShape(m,p),[...base,...(p.door?[['door',`${T(DOORS[p.dst]).toLowerCase()} ${f(p.door.dw)} × ${f(p.door.dh)}`],['doorSide',(W-p.door.dw)/2]]:[]),...winTxt(p),...(p.gw?[['gableWin',`⌀ ${f(p.gr*2)} ${UNIT}`]]:[]),['slant',fa(Math.hypot(W/2,R))+' '+UNIT]],{hw:H,edit:true,sym:true,outline:H>0?[[W/2,H],[0,H+R],[-W/2,H]]:[[W/2,0],[0,R],[-W/2,0]],more:[...winMarks(p,p.xs,H>0?-W/2:undefined),...(p.gw?[[[-p.gr,p.gy],[p.gr,p.gy],[0,0],'⌀ '+f(p.gr*2)],[[0,H+R],[0,p.gy+p.gr],[0,0],f(H+R-p.gy-p.gr)]]:[])],door:p.door}));});
     if(H>0){const p=plans.side,s=rect(p.Ls,H);p.xs.forEach(x=>s.holes.push(...winHoles(p.wst,x,p.wy,p.ws,p.wh)));
       P.push(part('side',T('side'),2,s,[['length',p.Ls],['height',H],...winTxt(p)],{edit:true,more:winMarks(p,p.xs,-p.Ls/2)}));}
     {const p=plans.roof,Lt=D+m.o+m.ob,sh=(m.o-m.ob)/2,s=rect(Lt,L);p.xs.forEach(x=>s.holes.push(...winHoles(p.wst,x+sh,p.wy,p.ws,p.wh)));
     P.push(part('roof',T('roof'),2,s,[['alongHouse',Lt],['toEdge',L],...(H>0?[['overhang',m.o]]:[]),...winTxt(p),['slope',deg(a)+'°']],{edit:true,sketch:{ang:deg(a),len:L},more:winMarks(p,p.xs.map(x=>x+sh),-Lt/2),note:sh&&p.n?'flipRoof':''}));}
     if(m.chim){const {c,h}=m.chim,lo=r5(h-c*Math.tan(a)),hi=r5(h-t*Math.tan(a)),ci=r5(c-2*t);/* nearest half cm: off by at most 2–3 mm, which the icing takes up */
-      P.push(part('chim',T('chim'),2,poly([[0,h-lo],[c,0],[c,h],[0,h]]),[['width',c],['highEdge',h],['lowEdge',lo],['slantCut',Math.hypot(c,h-lo)],['angle',deg(Math.atan2(h-lo,c))+'°']],{set:'chim',outline:[[0,h-lo],[c,0]],low:[0,h-lo,h]}));
+      P.push(part('chim',T('chim'),2,poly([[0,h-lo],[c,0],[c,h],[0,h]]),[['width',c],['highEdge',h],['lowEdge',lo],['slantCut',fa(Math.hypot(c,h-lo))+' '+UNIT],['angle',deg(Math.atan2(h-lo,c))+'°']],{set:'chim',outline:[[0,h-lo],[c,0]],low:[0,h-lo,h]}));
       P.push(part('chimT',T('chimT'),1,rect(ci,hi),[['width',ci],['height',hi]],{set:'chim'}));
       P.push(part('chimS',T('chimS'),1,rect(ci,dn5(lo)),[['width',ci],['height',dn5(lo)]],{set:'chim'}));}
     if(m.tw){const {s,h,r}=m.tw,sb=s+1,sl=up5(Math.hypot(r,sb/2));
       P.push(part('tower',T('tower'),2,rect(s,h),[['width',s],['height',h]],{set:'tw'}));
       P.push(part('towerN',T('towerN'),2,rect(dn5(s-2*t),h),[['width',dn5(s-2*t)],['height',h]],{set:'tw'}));
-      P.push(part('spire',T('spire'),4,poly([[-sb/2,0],[sb/2,0],[0,sl]]),[['base',sb],['height',sl],['slantCut',Math.hypot(sb/2,sl)],['angle',deg(Math.atan2(sl,sb/2))+'°']],{set:'tw',sym:true,outline:[[sb/2,0],[0,sl],[-sb/2,0]]}));}
+      P.push(part('spire',T('spire'),4,poly([[-sb/2,0],[sb/2,0],[0,sl]]),[['base',sb],['height',sl],['slantCut',fa(Math.hypot(sb/2,sl))+' '+UNIT],['angle',deg(Math.atan2(sl,sb/2))+'°']],{set:'tw',sym:true,outline:[[sb/2,0],[0,sl],[-sb/2,0]]}));}
   }
   if(m.type==='man'){const q=manDims(m),pb=propDims({Hh:m.Hm,B:q.w});
     P.push(part('man',T('m_man'),1,manShape(m),[['width',q.w],['height',m.Hm],['headD',q.hd],['armH',q.arm],['legGap',q.gap]],
       {marks:[[[-q.hd/2,q.hy],[q.hd/2,q.hy],[0,0],f(q.hd)],[[-q.xa,q.ay0],[-q.xa,q.ay1],[-1.2,0],f(q.arm)],[[0,0],[0,q.gap],[.5,0],f(q.gap)]],/* the arm on the left, the full height on the right */
        sym:true,outline:[[r5(q.k),q.ny],...q.q,[-r5(q.k),q.ny]],more:[[[-r5(q.k),q.ny],[r5(q.k),q.ny],[0,0],f(2*r5(q.k))],[[-q.q[2][0],q.q[2][1]],[q.q[2][0],q.q[2][1]],[0,0],f(2*q.q[2][0])]]}));
-    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b],['slantCut',Math.hypot(pb.b,pb.h)],['angle',deg(Math.atan2(pb.h,pb.b))+'°']],{hLeft:true,outline:[[pb.b,0],[0,pb.h]]}));}
+    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b],['slantCut',fa(Math.hypot(pb.b,pb.h))+' '+UNIT],['angle',deg(Math.atan2(pb.h,pb.b))+'°']],{hLeft:true,outline:[[pb.b,0],[0,pb.h]]}));}
   if(m.type==='tree'){const {B,Hh}=m,pb=propDims(m);
     {const q=treePts(m),tips=[q[2],q[4],q[6]],ins=[q[3],q[5]],tr=q[1][1];
     P.push(part('tree',T('tree'),1,treeShape(m),[['width',B],['height',Hh],['trunk',`${f(3)} × ${f(tr)} ${UNIT}`],
       ...tips.map(([x,y],i)=>[T('tierK',i+1),`↔ ${f(x)} · ↑ ${f(y)} ${UNIT}`]),...ins.map(([x,y],i)=>[T('notchK',i+1),`↔ ${f(x)} · ↑ ${f(y)} ${UNIT}`])].map(([k,v])=>[k,v]),
       {marks:[...tips.map(([x,y],i)=>[[0,y],[x,y],[0,.9],f(x)]),...tips.slice(1).map(([x,y],i)=>[[-B/2,0],[-B/2,y],[-1.4-1.6*i,0],f(y)]),[[1.5,0],[1.5,tr],[.9,0],f(tr)]]}));}
-    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b],['slantCut',Math.hypot(pb.b,pb.h)],['angle',deg(Math.atan2(pb.h,pb.b))+'°']],{hLeft:true,outline:[[pb.b,0],[0,pb.h]]}));}
+    P.push(part('prop',T('prop'),1,poly([[0,0],[pb.b,0],[0,pb.h]]),[['height',pb.h],['base',pb.b],['slantCut',fa(Math.hypot(pb.b,pb.h))+' '+UNIT],['angle',deg(Math.atan2(pb.h,pb.b))+'°']],{hLeft:true,outline:[[pb.b,0],[0,pb.h]]}));}
   if(m.type==='sled'){const {L,h,w,t}=m,sl=r5(L*.5),bh=r5(h*.7);
     {const q=runnerPts(m);P.push(part('runner',T('runner'),2,runnerShape(m),[['length',L],['height',q.H],['seatH',q.sh],['noseH',h],['noseFrom',q.nb],['backBot',q.bb],['backTop',q.bt]],
       {hLeft:true,far:{w:3.7},outline:[[q.nt,h],[q.ni,q.sh],[q.bb,q.sh],[q.bt,q.H],[0,q.H]],more:[[[q.nt,h],[L,h],[0,.8],f(L-q.nt)]],/* the back is measured on the left, the nose on the right */
@@ -499,9 +582,10 @@ function drawShape(shape,W,H,{labels=false,hw=0,stroke='#6b3a17',fill='#d08a48',
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${shapePath(shape,X,Y)}" fill-rule="evenodd" fill="${fill}" stroke="${stroke}" stroke-width="${labels?2:1.4}" stroke-linejoin="round"/>${lab}</svg>`;
 }
 function info(p,short){return `<h3>${p.name}</h3><div class="cnt">${T('need',p.count)}${p.count>1?' '+T('oneSt'):''}</div>${short?drawShape(p.shape,240,150,{labels:true,hw:p.hw}):`<div class="pv"></div><p class="pvhint">${T('turnIt')}</p>${hasMore(p)?`<label class="sw fullsw"><span><b>${T('full2')}</b><small>${T('full2Sub')}</small></span><input type="checkbox" id="fulld"${state.full?' checked':''}></label>${state.full&&p.sketch?roofSketch(p.sketch):''}`:''}${p.note?`<p class="note">${T(p.note)}</p>`:''}${p.set?`<p class="sethead">${T('setHead',P.filter(q=>q.set===p.set).reduce((n,q)=>n+q.count,0))}</p><div class="setlist">${P.filter(q=>q.set===p.set).map(q=>`<button type="button" class="setb${q.id===p.id?' on':''}" data-id="${q.id}"><b>${q.name}${q.count>1?` <em class="setn">×${q.count}</em>`:''}</b><span>${q.size} ${UNIT}</span></button>`).join('')}</div>`:''}`}<dl>${p.dims.filter(d=>state.full||!EXTRA[d[2]]).map(([k,v])=>`<dt>${k}</dt><dd>${typeof v==='number'?f(v)+' '+UNIT:v}</dd>`).join('')}</dl>${short&&p.edit?`<p class="more">${T('clickWall')}</p>`:''}`;}
-function dimsOf(m){const u=' '+UNIT;if(m.type==='house')return`${f(m.W)} × ${f(m.D)} × ${f(m.H+m.R)}`+u;if(m.type==='tree')return`${f(m.B)} × ${f(m.Hh)}`+u;if(m.type==='man'){const q=manDims(m);return`${f(q.w)} × ${f(m.Hm)}`+u;}if(m.type==='sled')return`${f(m.L)} × ${f(m.w)} × ${f(m.h*1.25)}`+u;return`${f(m.a)} × ${f(m.a)} × ${f(m.ph)}`+u;}
+function dimsOf(m){const u=' '+UNIT;if(m.type==='house')return`${f(m.W)} × ${f(m.D)} × ${f(m.H+m.R)}`+u;if(m.type==='tree')return`${f(m.B)} × ${f(m.Hh)}`+u;if(m.type==='man'){const q=manDims(m);return`${f(q.w)} × ${f(m.Hm)}`+u;}if(m.type==='sled')return`${f(m.L)} × ${f(m.w)} × ${f(r5(m.h*1.25))}`+u;return`${f(m.a)} × ${f(m.a)} × ${f(m.ph)}`+u;}
+fbHouse=()=>state.view?{model:cur.id,size:dimsOf(cur).replace(/[^\d.,× ]/g,'').trim()}:{};/* which house the review is about */
 function doorIcon(st){const s=new THREE.Shape();s.moveTo(-5,0);if(st!=='none'){const d=st==='round'?[5,5.9]:st==='gothic'?[3.6,6.6]:[3.8,6.6];doorPath(s,st,d[0],d[1]);}s.lineTo(5,0);s.lineTo(5,8);s.lineTo(-5,8);s.lineTo(-5,0);return drawShape(s,40,36,{stroke:'#fff',pad:3});}
-function winIcon(st){const s=poly([[-5,0],[5,0],[5,8],[-5,8]]);s.holes.push(...winHoles(st,0,4,4,5));return drawShape(s,40,36,{stroke:'#fff',pad:3});}
+function winIcon(st){const s=poly([[-5,0],[5,0],[5,8],[-5,8]]);s.holes.push(...winHoles(st,0,4,st==='round'?4.4:4,5));return drawShape(s,40,36,{stroke:'#fff',pad:3});}
 
 const WELL_PIC=`<svg viewBox="0 0 200 112" aria-hidden="true"><g stroke="#fff" stroke-width="1.6" stroke-linejoin="round" fill="#d08a48"><rect x="72" y="30" width="7" height="46"/><rect x="121" y="30" width="7" height="46"/><path d="M58 38 100 10 142 38 136 41 100 17 64 41Z"/><path d="M64 41 100 17 136 41 136 46 100 22 64 46Z" fill="#b8733a"/><rect x="62" y="64" width="76" height="40" rx="2"/></g><g stroke="#8a4a1c" stroke-width="1.4" opacity=".7"><path d="M63 77H137M63 90H137M85 64V77M112 77V90M90 90V103"/></g></svg>`;
 function renderMenu(){
@@ -841,7 +925,7 @@ function editor(id){
     if(c.door!=='none')h+=`<h4>${T('doorSize')}</h4><div class="opts wide">${Object.keys(DSZ).map(k=>{const dd=doorDims(cur,c.door,k);return ob('ds',k,c.ds===k,`${T(DSZ[k][0])}<small>${f(dd.dw)} × ${f(dd.dh)} ${UNIT}</small>`);}).join('')}</div>`;
   }
   h+=`<h4>${T('windows')} <span>${p.max?T('upTo',p.max):T('noFit')}</span></h4><div class="opts">${[...Array(two?5:3)].map((_,i)=>ob('win',i,Math.min(c.win,p.max)===i,`<b>${i}</b>`,i>p.max)).join('')}</div>`;
-  if(p.n)h+=`<h4>${T('winShape')} <span>${f(p.ws)} × ${f(p.wh)} ${UNIT}</span></h4><div class="opts wide">${Object.keys(WINS).map(k=>ob('ws',k,(WINS[c.ws]?c.ws:'square')===k,winIcon(k)+T(WINS[k]))).join('')}</div>`;
+  if(p.n)h+=`<h4>${T('winShape')} <span>${winSize(p)} ${UNIT}</span></h4><div class="opts wide">${Object.keys(WINS).map(k=>ob('ws',k,(WINS[c.ws]?c.ws:'square')===k,winIcon(k)+T(WINS[k]))).join('')}</div>`;
   if(w!=='side'&&p.gwOk)h+=`<h4>${T('gableWin')} <span>⌀ ${f(p.gr*2)} ${UNIT}</span></h4><div class="opts wide">${ob('gw',0,!c.gw,T('no'))}${ob('gw',1,c.gw,T('yes'))}</div>`;
   return h;
 }
@@ -910,7 +994,7 @@ function pvShow(p){const host=$('sel').querySelector('.pv');if(!host)return;pvIn
     const near=(u,v)=>Math.hypot(Math.abs(u[0])-Math.abs(v[0]),u[1]-v[1])<.03,dup=(a,b)=>shown.some(([u,v])=>(near(a,u)&&near(b,v))||(near(a,v)&&near(b,u)));
     edgesOf(p).forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.05)return;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,sl=slanted(a,b);
       let nx=(b[1]-a[1])/L,ny=-(b[0]-a[0])/L;const e=Math.min(.1,L*.2);if(inP(mx+nx*e,my+ny*e)){nx=-nx;ny=-ny;}
-      if((!p.sym||mx>-.01)&&!dup(a,b)){line([a,b],GOLD);segs.push([a,b]);label(U(L),k*1.25,mx,my,nx,ny);}
+      if((!p.sym||mx>-.01)&&!dup(a,b)){line([a,b],GOLD);segs.push([a,b]);label(sl?fa(L):U(L),k*1.25,mx,my,nx,ny);}
       if(sl&&(!p.sym||mx<.01)){const lo=a[1]<b[1]?a:b,hi=lo===a?b:a,sx=Math.sign(hi[0]-lo[0]),an=Math.atan2(hi[1]-lo[1],Math.abs(hi[0]-lo[0])),ra=Math.min(k*1.9,L*.55),q=[];
         for(let i=0;i<16;i++){const u=an*i/16,v=an*(i+1)/16;q.push([lo[0]+sx*Math.cos(u)*ra,lo[1]+Math.sin(u)*ra],[lo[0]+sx*Math.cos(v)*ra,lo[1]+Math.sin(v)*ra]);}
         for(let i=0;i<5;i++)q.push([lo[0]+sx*ra*1.3*i/5,lo[1]],[lo[0]+sx*ra*1.3*(i+.55)/5,lo[1]]);line(q,BLUE);
@@ -1065,7 +1149,7 @@ if(!state.vol)state.vol={m:70,mu:55,s:70};
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(audio()){AC.resume();musicStart();}},{capture:true}));
 document.addEventListener('click',e=>{if(e.target.closest('button,a,.opt,.card,#parts tr,[role=option],input[type=checkbox]'))sfx('click');},true);
 $('sizes').addEventListener('change',e=>{const el=e.target.closest('input');if(!el)return;const k=el.dataset.k;
-  const v=Math.min(+el.max,Math.max(+el.min,parseFloat(String(el.value).replace(',','.'))||cur[k]));
+  const v=Math.min(+el.max,Math.max(+el.min,r5(parseFloat(String(el.value).replace(',','.'))||cur[k])));
   state.sizes[cur.id]=Object.assign({},state.sizes[cur.id],{[k]:v});tidySizes(cur.id);
   cur=eff(MODELS.find(x=>x.id===cur.id));save();snap();build(true);dimsLine();tourDone('size');});
 $('presets').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const f=+bt.dataset.f,b=MODELS.find(x=>x.id===cur.id);
