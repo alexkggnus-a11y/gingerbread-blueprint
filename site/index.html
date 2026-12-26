@@ -184,7 +184,7 @@ tbody tr:hover,tbody tr.on{background:#2a3560}
 .fbopen:focus-visible,#fb :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .fbopen[hidden]{display:none}
 aside .fbopen{width:100%;justify-content:center}
-#fb{box-sizing:border-box;width:min(560px,94vw);max-height:88vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px}
+#fb{box-sizing:border-box;width:min(1080px,94vw);max-width:none;height:90vh;max-height:none;overflow:auto;font-size:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px}
 #fb::backdrop{background:rgba(4,7,18,.75)}
 #fb .fbh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 #fb h2{margin:0}
@@ -193,7 +193,8 @@ aside .fbopen{width:100%;justify-content:center}
 #fb button:disabled{opacity:.5;cursor:default}
 #fb label{display:block;font-weight:700;margin-bottom:6px}
 #fb textarea,#fb input[type=password]{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0e1530;border:1px solid #56639a;border-radius:10px;padding:10px 12px}
-#fb textarea{min-height:104px;resize:vertical}
+#fb textarea{min-height:170px;font-size:18px;resize:vertical}
+@media (min-width:860px){#fb{padding:28px}#fb[open]{display:grid;grid-template:auto auto 1fr/minmax(0,5fr) minmax(0,6fr);column-gap:28px;overflow:hidden}#fb .fbh{grid-column:1/3}#fbform{grid-area:2/1}#fbadm{grid-area:3/1}#fb #fblist{grid-area:2/2/4/3;margin:0;overflow:auto;align-content:start}}
 #fb .fbs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 #fb #fbmsg{margin:0;font-weight:700}
 #fblist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
@@ -371,29 +372,29 @@ const snap=()=>window.claude?.hot?.snapshot?.(()=>Object.assign({lang:LANG},stat
 let fbHouse=()=>({});
 if(!/claude/.test(location.hostname)&&window.GB_L){
   const API='/api/reviews',box=$('fb'),list=$('fblist'),msg=$('fbmsg'),wantAdm=new URLSearchParams(location.search).has('admin');
-  let pw='',adm=false,items=[];try{pw=sessionStorage.getItem('gb-adm')||'';}catch(e){}
+  let pw='',adm=false,ready=true,items=[];try{pw=sessionStorage.getItem('gb-adm')||'';}catch(e){}
   const call=async(method,body)=>{const h={};if(body)h['content-type']='application/json';if(pw&&wantAdm)h['x-admin']=encodeURIComponent(pw);
-    const r=await fetch(API,{method,headers:h,body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();};
+    const r=await fetch(API,{method,headers:h,body:body&&JSON.stringify(body)});if(!r.ok)throw r.status;return r.json();};
   const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n;};/* visitors' words are only ever shown as plain text */
-  const fail=()=>{msg.textContent=T('fbErr');};
+  const fail=e=>{msg.textContent=T(e===429?'fbWait':'fbErr');};
   const draw=()=>{list.textContent='';if(!items.length){list.append(el('li',T('fbNone')));return;}
     items.forEach(it=>{const li=el('li');if(it.done)li.append(el('p','✓ '+T('fbDone'),'ok'));li.append(el('p',it.text));
       const mod=MODELS.some(m=>m.id===it.model)?T('m_'+it.model)+(it.size?' '+it.size+' '+UNIT:''):'';
       li.append(el('small',[new Date(it.time).toLocaleDateString(LANG),mod].filter(Boolean).join(' · ')));
       if(adm){const d=el('div','','adm'),lb=el('label'),c=el('input'),del=el('button','Удалить / Delete');c.type='checkbox';c.checked=it.done;lb.append(c,T('fbDone'));del.type='button';
-        c.onchange=async()=>{c.disabled=true;try{it.done=(await call('PATCH',{id:it.id,done:c.checked})).item.done;msg.textContent='';}catch(e){fail();}draw();};
-        del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure='1';del.textContent='Точно? / Sure?';return;}del.disabled=true;try{await call('DELETE',{id:it.id});items=items.filter(x=>x!==it);}catch(e){fail();}draw();};
+        c.onchange=async()=>{c.disabled=true;try{it.done=(await call('PATCH',{id:it.id,done:c.checked})).item.done;msg.textContent='';}catch(e){fail(e);}draw();};
+        del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure='1';del.textContent='Точно? / Sure?';return;}del.disabled=true;try{await call('DELETE',{id:it.id});items=items.filter(x=>x!==it);}catch(e){fail(e);}draw();};
         d.append(lb,del);li.append(d);}
       list.append(li);});};
-  const load=async()=>{try{const r=await call('GET');items=r.items;adm=!!r.admin;draw();}catch(e){fail();}$('fbadm').hidden=!wantAdm||adm;};
+  const load=async()=>{try{const r=await call('GET');items=r.items;adm=!!r.admin;ready=r.ready!==false;draw();}catch(e){fail(e);}$('fbadm').hidden=!wantAdm||adm;};
   const open=()=>{msg.textContent='';if(!box.open)box.showModal();load();};
   document.querySelectorAll('.fbopen').forEach(b=>{b.hidden=false;b.addEventListener('click',open);});
   $('fbclose').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close();});
   box.addEventListener('keydown',e=>e.stopPropagation());
   $('fbform').addEventListener('submit',async e=>{e.preventDefault();const text=$('fbtext').value.trim();if(!text)return;$('fbsend').disabled=true;msg.textContent='';
-    try{const r=await call('POST',Object.assign({text,website:$('fbweb').value},fbHouse()));if(r.item)items.unshift(r.item);$('fbtext').value='';msg.textContent=T('fbOk');draw();}catch(e){fail();}
+    try{const r=await call('POST',Object.assign({text,website:$('fbweb').value},fbHouse()));if(r.item)items.unshift(r.item);$('fbtext').value='';msg.textContent=T('fbOk');draw();}catch(e){fail(e);}
     $('fbsend').disabled=false;});
-  $('fbadm').addEventListener('submit',async e=>{e.preventDefault();pw=$('fbpw').value;$('fbpw').value='';msg.textContent='';await load();if(adm){try{sessionStorage.setItem('gb-adm',pw);}catch(e){}}else{pw='';fail();}});
+  $('fbadm').addEventListener('submit',async e=>{e.preventDefault();pw=$('fbpw').value;$('fbpw').value='';msg.textContent='';await load();if(adm){try{sessionStorage.setItem('gb-adm',pw);}catch(e){}}else{pw='';if(!msg.textContent)msg.textContent=ready?'Пароль не подошёл / Wrong password':'На сервере нет пароля или он короче 10 символов / No password of 10+ characters on the server';}});
   if(wantAdm)open();
 }
 
