@@ -2,7 +2,7 @@
 
 **Free 3D gingerbread house designer with true-size printable templates.**
 
-Live: https://gingerbread-blueprint.netlify.app/
+Live: https://gingerbread-blueprint.lanternlab.workers.dev/
 
 ![Gingerbread Blueprint](og.jpg)
 
