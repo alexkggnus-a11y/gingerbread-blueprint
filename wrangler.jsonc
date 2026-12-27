@@ -1,0 +1,14 @@
+{
+  // Gingerbread Blueprint on Cloudflare Workers: the site itself plus reviews and visit statistics
+  "name": "gingerbread-blueprint",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "gingerbread-blueprint-db" }],
+  "ratelimits": [
+    { "name": "LIMIT_REVIEWS", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "LIMIT_VISITS", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "vars": { "OLD_SITE": "https://gingerbread-blueprint.netlify.app" }
+}
