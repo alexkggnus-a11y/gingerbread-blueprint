@@ -5,7 +5,7 @@ const ID = /^\d{14}-[a-z0-9]{8}$/;
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const clean = (v, n) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, n);
 
-async function isAdmin(req, password) {
+export async function isAdmin(req, password) {
   const given = req.headers.get('x-admin') || '';
   if (!given || !password || password.length < 10) return false; /* no password set: nobody is the administrator */
   const hash = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
