@@ -179,8 +179,8 @@ tbody tr:hover,tbody tr.on{background:#2a3560}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
 .fullsw{margin:4px 0 10px}
 .rsk{display:block;width:100%;max-width:300px;margin:0 auto 8px}
-.fbopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;background:#2c3561;color:#fff;font:600 17px Fredoka,sans-serif}
-.fbopen:hover{background:#3a4678}
+.fbopen{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;background:var(--red);color:#fff;font:600 17px Fredoka,sans-serif}
+.fbopen:hover{filter:brightness(1.1)}
 .fbopen:focus-visible,#fb :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .fbopen[hidden]{display:none}
 aside .fbopen{width:100%;justify-content:center}
@@ -206,6 +206,33 @@ aside .fbopen{width:100%;justify-content:center}
 #fblist .adm label{display:flex;align-items:center;gap:8px;margin:0;min-height:40px;cursor:pointer}
 #fblist .adm input{width:20px;height:20px;accent-color:#3cc47c}
 #fb .hp{position:absolute;left:-9999px}
+#fb .fbh div{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#fb #stbtn{background:var(--red)}
+#fb [hidden]{display:none}
+#st{box-sizing:border-box;width:min(1080px,94vw);max-width:none;height:90vh;max-height:none;overflow:auto;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}
+#st::backdrop{background:rgba(4,7,18,.75)}
+#st .sth{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#st h2{margin:0}
+#st h3{margin:0 0 10px;font-size:17px}
+#st button{font:inherit;font-weight:800;color:#fff;background:#2c3561;border:0;border-radius:10px;min-height:40px;padding:0 16px;cursor:pointer}
+#st :focus-visible{outline:3px solid #fff;outline-offset:2px}
+#stbody{display:grid;gap:14px}
+#st .tiles,#st .cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#st .cols{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+#st .bx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+#st .bx b{display:block;font:600 32px Fredoka,sans-serif}
+#st small{color:var(--mute);font-size:14px}
+#st .bars{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line)}
+#st .bars span{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+#st .bars i{display:block;width:100%;max-width:24px;background:var(--gold);border-radius:4px 4px 0 0}
+#st .bars span:hover i,#st .bars span:focus i{background:#fff}
+#st .ax{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:6px}
+#st .tip{min-height:22px;margin:0 0 6px;color:var(--mute);font-size:15px}
+#st table{width:100%;border-collapse:collapse;font-size:15px}
+#st td,#st th{padding:6px 8px 6px 0;text-align:left;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#st tr:first-child td,#st thead th{border-top:0}
+#st td.n{text-align:right;font-weight:800;padding-right:0}
+#st .tw{overflow:auto}
 .optl{display:block;color:var(--mute);font-weight:500}
 </style>
 <style>.boot #menu{visibility:hidden}</style>
@@ -289,13 +316,14 @@ document.documentElement.classList.add('boot');setTimeout(()=>document.documentE
 </section>
 
 <dialog id="fb" aria-labelledby="fbtitle">
-  <div class="fbh"><h2 id="fbtitle" data-i="fbBtn"></h2><button type="button" id="fbclose" data-i="fbClose"></button></div>
+  <div class="fbh"><h2 id="fbtitle" data-i="fbBtn"></h2><div><button type="button" id="stbtn" hidden>📊 Посещения</button><button type="button" id="fbclose" data-i="fbClose"></button></div></div>
   <form id="fbform"><label for="fbtext" data-i="fbAsk"></label><textarea id="fbtext" maxlength="1000" required></textarea>
     <input class="hp" id="fbweb" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="note" data-i="fbNote"></p>
     <div class="fbs"><button id="fbsend" type="submit" data-i="fbSend"></button><p id="fbmsg" role="status"></p></div></form>
   <form id="fbadm" hidden><label for="fbpw">Пароль администратора / Admin password</label><input id="fbpw" type="password" autocomplete="current-password"><div class="fbs"><button type="submit">OK</button></div></form>
   <ul id="fblist"></ul>
 </dialog>
+<dialog id="st" aria-labelledby="sttitle"><div class="sth"><h2 id="sttitle">Посещения сайта</h2><button type="button" id="stclose">Закрыть</button></div><div id="stbody" aria-live="polite"></div></dialog>
 
 <div id="tour" hidden><div class="spot"></div><div class="tb" role="dialog" aria-live="polite"><span class="ar"></span><p id="tourtxt"></p><div class="row"><span id="tourn"></span><button id="tourok" type="button">OK</button></div></div></div>
 
@@ -386,7 +414,7 @@ if(!/claude/.test(location.hostname)&&window.GB_L){
         del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure='1';del.textContent='Точно? / Sure?';return;}del.disabled=true;try{await call('DELETE',{id:it.id});items=items.filter(x=>x!==it);}catch(e){fail(e);}draw();};
         d.append(lb,del);li.append(d);}
       list.append(li);});};
-  const load=async()=>{try{const r=await call('GET');items=r.items;adm=!!r.admin;ready=r.ready!==false;draw();}catch(e){fail(e);}$('fbadm').hidden=!wantAdm||adm;};
+  const load=async()=>{try{const r=await call('GET');items=r.items;adm=!!r.admin;ready=r.ready!==false;draw();}catch(e){fail(e);}$('fbadm').hidden=!wantAdm||adm;$('stbtn').hidden=!adm;if(adm)try{localStorage.setItem('gb-own','1');}catch(e){}};
   const open=()=>{msg.textContent='';if(!box.open)box.showModal();load();};
   document.querySelectorAll('.fbopen').forEach(b=>{b.hidden=false;b.addEventListener('click',open);});
   $('fbclose').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close();});
@@ -395,6 +423,40 @@ if(!/claude/.test(location.hostname)&&window.GB_L){
     try{const r=await call('POST',Object.assign({text,website:$('fbweb').value},fbHouse()));if(r.item)items.unshift(r.item);$('fbtext').value='';msg.textContent=T('fbOk');draw();}catch(e){fail(e);}
     $('fbsend').disabled=false;});
   $('fbadm').addEventListener('submit',async e=>{e.preventDefault();pw=$('fbpw').value;$('fbpw').value='';msg.textContent='';await load();if(adm){try{sessionStorage.setItem('gb-adm',pw);}catch(e){}}else{pw='';if(!msg.textContent)msg.textContent=ready?'Пароль не подошёл / Wrong password':'На сервере нет пароля или он короче 10 символов / No password of 10+ characters on the server';}});
+  /* visits: one anonymous record per page opening; the administrator's own browser, reloads and robots are not counted */
+  let own=false;try{own=!!localStorage.getItem('gb-own');}catch(e){}
+  const nav=performance.getEntriesByType('navigation')[0];
+  if(!wantAdm&&!own&&!navigator.webdriver&&(!nav||nav.type==='navigate')){let source='';try{const h=new URL(document.referrer).hostname;if(h!==location.hostname)source=h.replace(/^(www|m|l|lm)\./,'');}catch(e){}
+    fetch('/api/visits',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({lang:LANG,source})}).catch(()=>{});}
+  /* statistics window, only for the administrator */
+  const st=$('st'),sb=$('stbody');
+  const dayOf=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),ru=(d,o)=>d.toLocaleString('ru',o);
+  const people=a=>new Set(a.map(v=>v.time.slice(0,10)+v.person)).size;/* one person is recognised within one day only */
+  const nm=(type,code)=>{try{return new Intl.DisplayNames(['ru'],{type}).of(code)||code;}catch(e){return code;}};
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const country=v=>v.country?nm('region',v.country):'Неизвестно',device=v=>v.device==='m'?'Телефон или планшет':'Компьютер',lang=v=>v.lang?cap(nm('language',v.lang)):'Неизвестно',source=v=>v.source||'Напрямую или неизвестно';
+  const bx=(title,...k)=>{const b=el('section','','bx');if(title)b.append(el('h3',title));b.append(...k);return b;};
+  const table=(rows,head)=>{const w=el('div','','tw'),t=el('table');if(head){const h=el('thead'),r=el('tr');head.forEach(x=>r.append(el('th',x)));h.append(r);t.append(h);}
+    const b=el('tbody');rows.forEach(c=>{const r=el('tr');c.forEach(x=>r.append(el('td',String(x),typeof x==='number'?'n':'')));b.append(r);});t.append(b);w.append(t);return w;};
+  const top=(a,fn)=>{const m=new Map();a.forEach(v=>m.set(fn(v),(m.get(fn(v))||0)+1));const s=[...m].sort((x,y)=>y[1]-x[1]),rest=s.slice(8).reduce((n,x)=>n+x[1],0);return table(rest?[...s.slice(0,8),['Остальные',rest]]:s);};
+  const bars=(data,left,right)=>{const mx=Math.max(1,...data.map(d=>d.n)),hint='Наведите на столбик, чтобы увидеть число',tip=el('p',hint,'tip'),b=el('div','','bars'),ax=el('div','','ax');
+    data.forEach(d=>{const s=el('span'),i=el('i');i.style.height=(d.n?Math.max(3,d.n/mx*100):0)+'%';s.append(i);s.tabIndex=0;s.setAttribute('role','img');s.setAttribute('aria-label',d.t);
+      s.onmouseenter=s.onfocus=s.onclick=()=>{tip.textContent=d.t;};s.onmouseleave=s.onblur=()=>{tip.textContent=hint;};b.append(s);});
+    ax.append(el('span',left),el('span',right));return[tip,b,ax];};
+  const stats=async()=>{sb.textContent='Загружаю…';if(!st.open)st.showModal();let r;
+    try{const q=await fetch('/api/visits',{headers:{'x-admin':encodeURIComponent(pw)}});if(!q.ok)throw q.status;r=await q.json();}catch(e){sb.textContent='Не удалось загрузить статистику. Попробуйте ещё раз.';return;}
+    sb.textContent='';const now=new Date(),days=[...Array(30)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-29+i)),by=new Map(days.map(d=>[dayOf(d),[]]));
+    r.items.forEach(v=>{v.d=new Date(v.time);const b=by.get(dayOf(v.d));if(b)b.push(v);});
+    const per=days.map(d=>by.get(dayOf(d))),all=per.flat();
+    if(!r.total){sb.append(el('p','Пока никто не заходил. Подсчёт идёт с момента обновления сайта, ваши заходы с этого браузера не считаются.'));return;}
+    const tiles=el('div','','tiles');[['Сегодня',per[29]],['Вчера',per[28]],['За 7 дней',per.slice(-7).flat()],['За 30 дней',all]].forEach(([t,a])=>tiles.append(bx(t,el('b',String(people(a))),el('small','посетителей · заходов: '+a.length))));
+    const hours=[...Array(24)].map((_,h)=>{const n=all.filter(v=>v.d.getHours()===h).length;return{n,t:h+':00–'+h+':59 — заходов: '+n};}),cols=el('div','','cols'),dm={day:'numeric',month:'long'};
+    cols.append(bx('Откуда пришли',top(all,source)),bx('Страны',top(all,country)),bx('Устройства',top(all,device)),bx('Язык программы',top(all,lang)));
+    sb.append(tiles,bx('Заходы по дням',...bars(per.map((a,i)=>({n:a.length,t:ru(days[i],dm)+' — заходов: '+a.length+', посетителей: '+people(a)})),ru(days[0],dm),'сегодня')),
+      bx('В какое время заходят, за 30 дней',...bars(hours,'0:00','23:59')),cols,
+      bx('Последние заходы',table(all.slice(-20).reverse().map(v=>[ru(v.d,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),country(v),device(v),source(v)]),['Когда','Страна','Устройство','Откуда'])),
+      el('small','Всего заходов с '+ru(new Date(r.since+'T12:00:00'),{day:'numeric',month:'long',year:'numeric'})+': '+r.total+'. Один человек в разные дни считается заново. Ваши заходы с этого браузера не считаются.'));};
+  $('stbtn').addEventListener('click',stats);$('stclose').addEventListener('click',()=>st.close());st.addEventListener('click',e=>{if(e.target===st)st.close();});st.addEventListener('keydown',e=>e.stopPropagation());
   if(wantAdm)open();
 }
 
