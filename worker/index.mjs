@@ -1,6 +1,7 @@
 import { handle, isAdmin } from '../netlify/lib/reviews-core.mjs';
 import { handleVisits } from '../netlify/lib/visits-core.mjs';
 import { makeStore } from './store.mjs';
+import { handleBot } from './bot.mjs';
 import { moveReviews, moveVisits } from './move.mjs';
 const answer = (error, status) => new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
@@ -20,6 +21,7 @@ export default {
         if (env.OLD_SITE && req.method === 'GET' && await isAdmin(req, (env.ADMIN_PASSWORD || '').trim())) await moveVisits(store, env.OLD_SITE, req.headers.get('x-admin'));
         return await handleVisits(req, store, env.ADMIN_PASSWORD, { ip, country: req.cf && req.cf.country });
       }
+      if (path === '/api/bot' || path === '/api/bot/setup') return await handleBot(req, env);
       if (path.startsWith('/api/')) return answer('not found', 404);
       return await env.ASSETS.fetch(req);
     } catch (e) { console.error(e); return answer('server', 500); }
