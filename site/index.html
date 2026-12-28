@@ -388,9 +388,9 @@ const r5=v=>Math.max(.5,Math.round(v*2)/2),up5=v=>Math.ceil(v*2-1e-6)/2,dn5=v=>M
 /* a slanted length follows from the other sizes and is only a check: shown to the nearest half cm, with ≈ when it is not exact */
 const fa=v=>(Math.abs(v-r5(v))>.04?'≈ ':'')+f(r5(v));
 const DEF={front:{door:'rect',ds:'m',win:0,ws:'square',gw:false},back:{door:'none',ds:'m',win:0,ws:'square',gw:false},side:{win:1,ws:'square'},roof:{win:0,ws:'square'}};
-let state={view:null,full:false,deco:false,mug:false,vol:{m:70,mu:55,s:70},walls:JSON.parse(JSON.stringify(DEF)),sizes:{}};
+let state={view:null,full:false,deco:false,mug:false,vol:{m:70,mu:0,s:70},walls:JSON.parse(JSON.stringify(DEF)),sizes:{}};
 try{const s=JSON.parse(localStorage.getItem('gb-v5')||'null');if(s)state=Object.assign(state,s);}catch(e){}
-state.mug=false;state.vol=Object.assign({m:70,s:70},state.vol||{},{mu:55});/* the mug and the music level start fresh each visit */
+state.mug=false;state.vol=Object.assign({m:70,s:70},state.vol||{},{mu:0});/* the mug starts fresh and the music starts off each visit */
 state.walls=Object.assign(JSON.parse(JSON.stringify(DEF)),state.walls);
 try{if(!localStorage.getItem('gb-door-rect')){Object.values(state.walls).forEach(w=>{if(w&&w.door==='arch')w.door='rect';});localStorage.setItem('gb-door-rect','1');}}catch(e){}
 let found=[];try{found=JSON.parse(localStorage.getItem('gb-eggs')||'[]');}catch(e){}
@@ -1204,12 +1204,12 @@ function sfx(kind,back){if(!state.vol.s||!state.vol.m||!audio())return;AC.resume
     bp.frequency.setValueAtTime(back?2600:250,t);bp.frequency.exponentialRampToValueAtTime(back?250:2600,t+1.6);
     const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+1.75);
     n.connect(bp).connect(g).connect(sfxBus);n.start(t);n.stop(t+1.8);}}
-if(!state.vol)state.vol={m:70,mu:55,s:70};
+if(!state.vol)state.vol={m:70,mu:0,s:70};
 [['v-m','m'],['v-mu','mu'],['v-s','s']].forEach(([id,k])=>{const el=$(id);el.value=state.vol[k];
   el.addEventListener('input',()=>{state.vol[k]=+el.value;save();if(!audio())return;AC.resume();applyVol();
     if(state.vol.mu&&state.vol.m)musicStart();else musicStop();});
   el.addEventListener('change',()=>{if(k!=='mu')sfx('click');});});
-/* browsers allow sound only after the first touch, so the music starts then */
+/* browsers allow sound only after the first touch, so the music, if turned on, starts then */
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(audio()){AC.resume();musicStart();}},{capture:true}));
 document.addEventListener('click',e=>{if(e.target.closest('button,a,.opt,.card,#parts tr,[role=option],input[type=checkbox]'))sfx('click');},true);
 $('sizes').addEventListener('change',e=>{const el=e.target.closest('input');if(!el)return;const k=el.dataset.k;
